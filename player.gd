@@ -1,6 +1,9 @@
 extends CharacterBody2D
 @onready var player_sprite: AnimatedSprite2D = $playerSprite
 @onready var hitbox: Area2D = $hitbox
+@onready var landing_particles: CPUParticles2D = $landingParticles
+
+const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
 @export_category("Horizontal")
 @export var ACCELERATION: float = 10
@@ -58,7 +61,17 @@ func movement_dash() -> void:
 	var justDashed: bool = false
 	
 	if(canDash && Input.is_action_just_pressed("move_dash")):
+		if is_on_floor():
+			var particles1 = WALLJUMP_PARTICLES.instantiate()
+			particles1.position.y = 4
+			particles1.rotation_degrees = -90
+			add_child(particles1)
 		move_and_collide(Vector2(Input.get_axis("move_left", "move_right"), 0) * 50)
+		if is_on_floor():
+			var particles2 = WALLJUMP_PARTICLES.instantiate()
+			particles2.position.y = 4
+			particles2.rotation_degrees = -90
+			add_child(particles2)
 		if sign(velocity.x) != sign(Input.get_axis("move_left", "move_right")):
 			velocity.x = -DASH_LOSS * velocity.x
 		else:
@@ -90,11 +103,14 @@ var jumpstate: bool = true
 
 var floortime: float = 0.0
 var jumpbuffertime: float = 0.0
+var onFloorPrev: bool = true
 
 func movement_vert(delta: float) -> void:
 	if is_on_floor():
 		floortime = JUMP_COYOTE_TIME
 		jumpstate = false
+		if !onFloorPrev:
+			landing_particles.emitting = true
 	else:
 		velocity.y += GRAVITY * (JUMP_GRAV_MULT if jumpstate else 1.0)
 	
@@ -112,6 +128,7 @@ func movement_vert(delta: float) -> void:
 			jumpstate = false
 			
 	floortime -= delta
+	onFloorPrev = is_on_floor()
 	
 var storedWallSpeed: float = 0
 var storedWallSpeedTime: float = 0
@@ -133,7 +150,13 @@ func movement_walljumps(delta: float):
 		velocity.x = wallDir * max(speed * WALLJUMP_BOUNCE_MULT, WALLJUMP_HORIZ_FORCE)
 		velocity.y = min(velocity.y, -WALLJUMP_VERT_FORCE)
 		jumpstate = true
+		
 		canDash = true
+		var particles = WALLJUMP_PARTICLES.instantiate()
+		particles.position.x = 8 if wallDir == -1 else -8
+		particles.rotation_degrees = -180 if wallDir == -1 else 0
+		particles.position.y = -4
+		add_child(particles)
 		
 		jumpbuffertime = -1
 		storedWallSpeedTime = -1

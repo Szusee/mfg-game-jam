@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://cobsp40icjl2r" path="res://assets/tilemap.png" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cewj0wt1t8po2" path="res://player.gd" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://pgtpgscx8uhf" path="res://assets/playeridle.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://bpmaspvxn46xi" path="res://assets/dust.png" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bgccju4jawk3l" path="res://ui/player_ui.tscn" id="4_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="5_lquwl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 8.0
@@ -107,6 +107,20 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player/hitbox" unique_id=805345193]
 shape = SubResource("CircleShape2D_lquwl")
 
+[node name="landingParticles" type="CPUParticles2D" parent="player" unique_id=1899689760]
+position = Vector2(0, 8)
+rotation = -1.5707964
+emitting = false
+texture = ExtResource("3_7mycd")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(0.615, 7.57)
+spread = 180.0
+initial_velocity_min = 148.51
+initial_velocity_max = 148.51
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=496181043]
 
 [node name="playerUI" parent="CanvasLayer" unique_id=159004268 instance=ExtResource("4_1bvp3")]
@@ -119,23 +133,3 @@ tile_map_data = PackedByteArray("AAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAA
 tile_set = SubResource("TileSet_h2yge")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
-
-[node name="leekEnemy" parent="enemyManager" unique_id=610025044 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy2" parent="enemyManager" unique_id=2006305215 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy3" parent="enemyManager" unique_id=952803881 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy4" parent="enemyManager" unique_id=497441656 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy5" parent="enemyManager" unique_id=1215117782 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy6" parent="enemyManager" unique_id=1925016070 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy7" parent="enemyManager" unique_id=61581778 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy8" parent="enemyManager" unique_id=814483881 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy9" parent="enemyManager" unique_id=2093987510 instance=ExtResource("5_lquwl")]
-
-[node name="leekEnemy10" parent="enemyManager" unique_id=769290614 instance=ExtResource("5_lquwl")]
