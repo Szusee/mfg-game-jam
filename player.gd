@@ -41,6 +41,8 @@ func _physics_process(delta: float) -> void:
 	%playerUI.SPEED = velocity
 	
 	move_and_slide()
+	
+	jumpbuffertime -= delta
 
 var canDash: bool = false
 
@@ -60,8 +62,6 @@ func movement_dash() -> void:
 	if(is_on_floor() && !justDashed):
 		canDash = true
 
-	jumpbuffertime -= delta
-	
 func movement_horiz(delta: float) -> void:
 	var xinput: float = Input.get_axis("move_left", "move_right")
 	
@@ -71,12 +71,11 @@ func movement_horiz(delta: float) -> void:
 		# xaccel cant push velocity over cap
 		var xvelold = velocity.x
 		
-			
 		if abs(xvelold) <= MAX_SPEED:
 			velocity.x += xinput * ACCELERATION
 			velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 		elif is_on_floor():
-			velocity.x -= FRICTION * GRAVITY * get_physics_process_delta_time() * sign(velocity.x)
+			velocity.x -= FRICTION * GRAVITY * delta * sign(velocity.x)
 
 var jumpstate: bool = true
 
@@ -88,7 +87,7 @@ func movement_vert(delta: float) -> void:
 		floortime = JUMP_COYOTE_TIME
 		jumpstate = false
 	else:
-		velocity.y += GRAVITY * (JUMP_GRAV_MULT if jumpstate else 1)
+		velocity.y += GRAVITY * (JUMP_GRAV_MULT if jumpstate else 1.0)
 	
 	if velocity.y > 0:
 		jumpstate = false
@@ -120,7 +119,7 @@ func movement_walljumps(delta: float):
 		storedWallSpeedTime = WALLJUMP_PRESERVE_SPEED_TIME
 	
 	if jumpbuffertime > 0 and wallTime > 0:
-		var speed = storedWallSpeed if storedWallSpeedTime > 0 else 0
+		var speed = storedWallSpeed if storedWallSpeedTime > 0 else 0.0
 			
 		velocity.x = wallDir * max(speed * WALLJUMP_BOUNCE_MULT, WALLJUMP_HORIZ_FORCE)
 		velocity.y = min(velocity.y, -WALLJUMP_VERT_FORCE)
