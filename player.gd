@@ -55,7 +55,6 @@ func movement_dash() -> void:
 			velocity.x = -DASH_LOSS * velocity.x
 		else:
 			velocity.x += Input.get_axis("move_left", "move_right") * 50
-		print("Dash")
 		canDash = false
 		justDashed = true
 	

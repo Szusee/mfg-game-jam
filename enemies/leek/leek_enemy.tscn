@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c4vsfvrw1dqsw"]
+
+[ext_resource type="Script" uid="uid://cw7riwxg20hio" path="res://enemies/leek/leek_enemy.gd" id="1_1dw7f"]
+[ext_resource type="Texture2D" uid="uid://6c0gjkmefrtd" path="res://enemies/leek/leek.png" id="2_2j4of"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mnxu1"]
+radius = 4.0
+height = 32.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lyqrm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2j4of")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="carrotEnemy" type="CharacterBody2D" unique_id=610025044]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_1dw7f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038254381]
+shape = SubResource("CapsuleShape2D_mnxu1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1106703712]
+sprite_frames = SubResource("SpriteFrames_lyqrm")
+
+[node name="center" type="RayCast2D" parent="." unique_id=673060789]
+enabled = false
