@@ -8,16 +8,33 @@ extends CharacterBody2D
 @export_category("Vertical")
 @export var GRAVITY: float = 100
 @export var JUMP_FORCE: float = 100
-@export_range(0.0, 1.0) var JUMP_DIMINISH = 0.5
+@export_range(0.0, 1.0) var JUMP_GRAV_MULT = 0.5
+
+@export_category("Walljumps")
+@export var WALLJUMP_VERT_FORCE: float = 100
+@export var WALLJUMP_HORIZ_FORCE: float = 100
+@export var WALLJUMP_BOUNCE_MULT: float = 1.5
+
+@export_category("Jump Timers")
+@export var JUMP_COYOTE_TIME: float = 0.15
+@export var JUMP_BUFFER_TIME: float = 0.15
+
+@export_category("Walljump Timers")
+@export var WALLJUMP_COYOTE_TIME: float = 0.15
+@export var WALLJUMP_PRESERVE_SPEED_TIME: float = 0.15
 
 # Called when the node enters the scene tree for the first time.a
 func _ready() -> void:
 	pass # Replace with function body.
 	
-	
 func _physics_process(delta: float) -> void:
-	movement_horiz()
-	movement_vert()
+	if Input.is_action_just_pressed("move_up"):
+		jumpbuffertime = JUMP_BUFFER_TIME
+	
+	movement_horiz(delta)
+	movement_vert(delta)
+	
+	movement_walljumps(delta)
 	movement_dash()
 	
 	%playerUI.CAN_DASH = canDash
@@ -43,7 +60,9 @@ func movement_dash() -> void:
 	if(is_on_floor() && !justDashed):
 		canDash = true
 
-func movement_horiz() -> void:
+	jumpbuffertime -= delta
+	
+func movement_horiz(delta: float) -> void:
 	var xinput: float = Input.get_axis("move_left", "move_right")
 	
 	if abs(xinput) < 0.1:
@@ -61,19 +80,56 @@ func movement_horiz() -> void:
 
 var jumpstate: bool = true
 
-func movement_vert() -> void:
+var floortime: float = 0.0
+var jumpbuffertime: float = 0.0
+
+func movement_vert(delta: float) -> void:
+	if is_on_floor():
+		floortime = JUMP_COYOTE_TIME
+		jumpstate = false
+	else:
+		velocity.y += GRAVITY * (JUMP_GRAV_MULT if jumpstate else 1)
+	
 	if velocity.y > 0:
 		jumpstate = false
 	
-	if is_on_floor():
-		jumpstate = false
-		if Input.is_action_just_pressed("move_up"):
-			jumpstate = true
-			velocity.y = -JUMP_FORCE
-	else:
-		velocity.y += GRAVITY
+	if floortime > 0 and jumpbuffertime > 0:
+		floortime = -1
+		jumpbuffertime = -1
+		jumpstate = true
+		velocity.y = -JUMP_FORCE
 	
 	if jumpstate:
 		if !Input.is_action_pressed("move_up"):
 			jumpstate = false
-			velocity.y *= JUMP_DIMINISH
+			
+	floortime -= delta
+	
+var storedWallSpeed: float = 0
+var storedWallSpeedTime: float = 0
+
+var wallTime: float = 0
+var wallDir: float = 0
+	
+func movement_walljumps(delta: float):
+	if is_on_wall_only():
+		wallTime = WALLJUMP_COYOTE_TIME
+		wallDir = get_wall_normal().x
+	else:
+		storedWallSpeed = velocity.x
+		storedWallSpeedTime = WALLJUMP_PRESERVE_SPEED_TIME
+	
+	if jumpbuffertime > 0 and wallTime > 0:
+		var speed = storedWallSpeed if storedWallSpeedTime > 0 else 0
+			
+		velocity.x = wallDir * max(speed * WALLJUMP_BOUNCE_MULT, WALLJUMP_HORIZ_FORCE)
+		velocity.y = min(velocity.y, -WALLJUMP_VERT_FORCE)
+		jumpstate = true
+		
+		jumpbuffertime = -1
+		storedWallSpeedTime = -1
+		wallTime = -1
+				
+	storedWallSpeedTime -= delta
+	wallTime -= delta
+	

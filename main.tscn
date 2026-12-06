@@ -23,6 +23,9 @@ sources/0 = SubResource("TileSetAtlasSource_0xm2m")
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 8.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(16, 804)
+
 [node name="Node2D" type="Node2D" unique_id=874472954]
 
 [node name="ground" type="TileMapLayer" parent="." unique_id=1175396781]
@@ -35,7 +38,10 @@ script = ExtResource("2_h2yge")
 ACCELERATION = 20.0
 MAX_SPEED = 250.0
 GRAVITY = 25.0
-JUMP_FORCE = 500.0
+JUMP_FORCE = 300.0
+WALLJUMP_VERT_FORCE = 300.0
+WALLJUMP_HORIZ_FORCE = 200.0
+WALLJUMP_BOUNCE_MULT = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=2001476360]
 shape = SubResource("CircleShape2D_0xm2m")
