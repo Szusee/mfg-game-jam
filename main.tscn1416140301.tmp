@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://oyrq3xn4x7u1"]
+
+[ext_resource type="Script" uid="uid://cewj0wt1t8po2" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://c0e5rld1iwrnh" path="res://icon.svg" id="2_0xm2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(839, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
+
+[node name="Node2D" type="Node2D" unique_id=874472954]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2026543322]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1175396781]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1096156862]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2032614678]
+position = Vector2(-4, 206)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1230555754]
+unique_name_in_owner = true
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=1414687528]
+shape = SubResource("CircleShape2D_7dm0k")
+
+[node name="Sprite2D" type="Sprite2D" parent="player" unique_id=1812511441]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_0xm2m")
