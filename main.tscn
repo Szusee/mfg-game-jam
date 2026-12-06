@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://oyrq3xn4x7u1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
+
+[node name="Node2D" type="Node2D" unique_id=874472954]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2026543322]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=790040876]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1414687528]
+shape = SubResource("CircleShape2D_7dm0k")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1175396781]
