@@ -15,6 +15,10 @@ run/main_scene="uid://oyrq3xn4x7u1"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[global_group]
+
+hurtbox=""
+
 [input]
 
 move_left={

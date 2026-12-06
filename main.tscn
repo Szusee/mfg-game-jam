@@ -45,6 +45,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lquwl"]
+radius = 8.0
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
 texture = ExtResource("1_ig7tw")
 0:0/0 = 0
@@ -95,6 +98,13 @@ sprite_frames = SubResource("SpriteFrames_4c57u")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.49641466
+
+[node name="hitbox" type="Area2D" parent="player" unique_id=1460250136]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player/hitbox" unique_id=805345193]
+shape = SubResource("CircleShape2D_lquwl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=496181043]
 

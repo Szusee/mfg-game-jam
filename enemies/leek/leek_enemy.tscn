@@ -18,6 +18,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ssm4w"]
+radius = 4.0
+height = 26.0
+
 [node name="leekEnemy" type="CharacterBody2D" unique_id=610025044]
 collision_layer = 2
 collision_mask = 3
@@ -31,3 +35,10 @@ sprite_frames = SubResource("SpriteFrames_lyqrm")
 
 [node name="center" type="RayCast2D" parent="." unique_id=673060789]
 enabled = false
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=507754419 groups=["hurtbox"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=664564777]
+shape = SubResource("CapsuleShape2D_ssm4w")

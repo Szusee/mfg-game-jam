@@ -1,5 +1,6 @@
 extends CharacterBody2D
 @onready var player_sprite: AnimatedSprite2D = $playerSprite
+@onready var hitbox: Area2D = $hitbox
 
 @export_category("Horizontal")
 @export var ACCELERATION: float = 10
@@ -24,6 +25,10 @@ extends CharacterBody2D
 @export var WALLJUMP_COYOTE_TIME: float = 0.15
 @export var WALLJUMP_PRESERVE_SPEED_TIME: float = 0.15
 
+@export_category("HP Stuff")
+@export var INVINCIBILITY: float = 1
+@export var HP: int = 3
+
 # Called when the node enters the scene tree for the first time.a
 func _ready() -> void:
 	pass # Replace with function body.
@@ -40,10 +45,12 @@ func _physics_process(delta: float) -> void:
 	
 	%playerUI.CAN_DASH = canDash
 	%playerUI.SPEED = velocity
+	%playerUI.HP = HP
 	
 	move_and_slide()
 	
 	jumpbuffertime -= delta
+	handle_hitbox(delta)
 
 var canDash: bool = false
 
@@ -134,4 +141,15 @@ func movement_walljumps(delta: float):
 				
 	storedWallSpeedTime -= delta
 	wallTime -= delta
-	
+
+var invincibilityTime: float = 0.0
+
+func handle_hitbox(delta: float) -> void:
+	if invincibilityTime > 0.0:
+		invincibilityTime -= delta
+		return
+	var overlapping_areas = hitbox.get_overlapping_areas()
+	for area in overlapping_areas:
+		if area.is_in_group("hurtbox"):
+			HP -= 1
+			invincibilityTime = INVINCIBILITY
