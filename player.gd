@@ -1,4 +1,5 @@
 extends CharacterBody2D
+@onready var player_sprite: AnimatedSprite2D = $playerSprite
 
 @export_category("Horizontal")
 @export var ACCELERATION: float = 10
@@ -75,6 +76,8 @@ func movement_horiz(delta: float) -> void:
 			velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 		elif is_on_floor():
 			velocity.x -= FRICTION * GRAVITY * delta * sign(velocity.x)
+	
+	player_sprite.flip_h = true if sign(velocity.x) < 0 else false;
 
 var jumpstate: bool = true
 

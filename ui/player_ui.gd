@@ -2,8 +2,14 @@ extends Control
 
 @export var CAN_DASH: bool = false
 @export var SPEED: Vector2 = Vector2.ZERO
-@onready var dash_status: ProgressBar = $MarginContainer/ProgressBar
-@onready var speed: Label = $speed
+@export var HP: int = 3
+
+@onready var dash_status: ProgressBar = $MarginContainer/VBoxContainer/MarginContainer/ProgressBar
+@onready var speed: Label = $MarginContainer/VBoxContainer/speed
+@onready var hp_1: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp1
+@onready var hp_2: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp2
+@onready var hp_3: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp3
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,5 +22,21 @@ func _process(_delta: float) -> void:
 		dash_status.value = 100
 	else:
 		dash_status.value = 0
-	
+	match HP:
+		3:
+			hp_1.visible = true
+			hp_2.visible = true
+			hp_3.visible = true
+		2:
+			hp_1.visible = true
+			hp_2.visible = true
+			hp_3.visible = false
+		1:
+			hp_1.visible = true
+			hp_2.visible = false
+			hp_3.visible = false
+		0:
+			hp_1.visible = false
+			hp_2.visible = false
+			hp_3.visible = false
 	speed.text = str(SPEED.length()) + "px/s"
