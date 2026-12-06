@@ -124,6 +124,7 @@ func movement_walljumps(delta: float):
 		velocity.x = wallDir * max(speed * WALLJUMP_BOUNCE_MULT, WALLJUMP_HORIZ_FORCE)
 		velocity.y = min(velocity.y, -WALLJUMP_VERT_FORCE)
 		jumpstate = true
+		canDash = true
 		
 		jumpbuffertime = -1
 		storedWallSpeedTime = -1

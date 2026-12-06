@@ -49,7 +49,7 @@ scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_0xm2m")
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=2026543322]
-zoom = Vector2(4, 4)
+zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
