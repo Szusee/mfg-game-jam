@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bfignf50jt6ic"]
+
+[ext_resource type="Script" uid="uid://bcbgwnmae1wkm" path="res://enemies/carrot/carrot_enemy.gd" id="1_1dw7f"]
+[ext_resource type="Texture2D" uid="uid://me1i02qu1643" path="res://enemies/carrot/carrot.png" id="1_5vhcb"]
+[ext_resource type="Script" uid="uid://cpbltg5kno8wa" path="res://enemies/carrot/carrot_enemy_anim.gd" id="3_2j4of"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1dw7f"]
+radius = 5.0
+height = 34.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2j4of"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(0, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnxu1"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(32, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lyqrm"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(64, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvgeh"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(96, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0n3ti"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(128, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohind"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(160, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgyjw"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(192, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt38u"]
+atlas = ExtResource("1_5vhcb")
+region = Rect2(224, 0, 32, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8xlbs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2j4of")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnxu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lyqrm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvgeh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0n3ti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohind")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgyjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt38u")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[node name="CarrotEnemy" type="CharacterBody2D" unique_id=1922632480]
+script = ExtResource("1_1dw7f")
+MOVE_SPEED = 50
+GRAVITY = 15
+JUMP_FORCE_MAX = 250
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=574378650]
+shape = SubResource("CapsuleShape2D_1dw7f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1884916678]
+sprite_frames = SubResource("SpriteFrames_8xlbs")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.69793344
+script = ExtResource("3_2j4of")
