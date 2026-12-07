@@ -1,17 +1,70 @@
 [gd_scene format=3 uid="uid://c4vsfvrw1dqsw"]
 
 [ext_resource type="Script" uid="uid://cw7riwxg20hio" path="res://enemies/leek/leek_enemy.gd" id="1_1dw7f"]
-[ext_resource type="Texture2D" uid="uid://6c0gjkmefrtd" path="res://enemies/leek/leek.png" id="2_2j4of"]
+[ext_resource type="Texture2D" uid="uid://ceflhp3ti6jpy" path="res://enemies/leek/leek.png" id="2_2j4of"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mnxu1"]
 radius = 4.0
 height = 32.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssm4w"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(0, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l86a5"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(32, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mehaq"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(64, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amuay"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(96, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkl1i"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(128, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rgle"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(160, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30x8m"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(192, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htsgq"]
+atlas = ExtResource("2_2j4of")
+region = Rect2(224, 0, 32, 34)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_lyqrm"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_2j4of")
+"texture": SubResource("AtlasTexture_ssm4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l86a5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mehaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amuay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkl1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rgle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30x8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htsgq")
 }],
 "loop": true,
 "name": &"default",
@@ -36,6 +89,9 @@ shape = SubResource("CapsuleShape2D_mnxu1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1106703712]
 sprite_frames = SubResource("SpriteFrames_lyqrm")
+autoplay = "default"
+frame = 1
+frame_progress = 0.6225615
 
 [node name="center" type="RayCast2D" parent="." unique_id=673060789]
 enabled = false

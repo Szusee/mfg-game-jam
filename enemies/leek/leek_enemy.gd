@@ -9,6 +9,7 @@ var ATTACK_COOLDOWN: float = 1
 @onready var center: RayCast2D = $center
 @onready var hurtbox: Area2D = $hurtbox
 @onready var hitbox: Area2D = $hitbox
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -38,6 +39,10 @@ func _physics_process(delta: float) -> void:
 		
 	var target_dir: Vector2 = (target_pos - self.global_position).normalized()
 	self.velocity.x += target_dir.x * 100
+	if sign(self.velocity.x) < 0:
+		sprite.flip_h = true
+	else:
+		sprite.flip_h = false
 	if(target_dir.y < -0.25) && is_on_floor():
 		self.velocity.y -= JUMP_POWER
 	velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
