@@ -102,3 +102,15 @@ show_percentage = false
 
 [node name="speed" type="Label" parent="MarginContainer/VBoxContainer" unique_id=461521237]
 layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2074179420]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="timer_label" type="Label" parent="CenterContainer" unique_id=331093603]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "00:00.000"

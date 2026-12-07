@@ -40,6 +40,9 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 @export_category("Inventory")
 @export var LEEKS: int = 0
 
+@export_category("Cooking")
+@export var COOKING_TIMER: float = 60
+
 # Called when the node enters the scene tree for the first time.a
 func _ready() -> void:
 	pass # Replace with function body.
@@ -58,10 +61,14 @@ func _physics_process(delta: float) -> void:
 	%playerUI.SPEED = velocity
 	%playerUI.HP = HP
 	%playerUI.LEEKS = LEEKS
+	%playerUI.TIMER = COOKING_TIMER
 	
 	move_and_slide()
 	
 	jumpbuffertime -= delta
+	COOKING_TIMER -= delta
+	if COOKING_TIMER <= 0.0:
+		COOKING_TIMER = 0.0
 	handle_hitbox(delta)
 	handle_attack(delta)
 
@@ -186,6 +193,8 @@ func handle_hitbox(delta: float) -> void:
 		if area.is_in_group("hurtbox"):
 			HP -= 1
 			invincibilityTime = INVINCIBILITY
+		if area.is_in_group("healbox"):
+			HP = 3
 
 var attack_cooldown: float = 0.0
 

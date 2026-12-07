@@ -71,6 +71,12 @@ texture = ExtResource("1_ig7tw")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_0xm2m")
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_272bh"]
+radius = 120.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5vw27"]
+radius = 320.0
+
 [node name="Node2D" type="Node2D" unique_id=874472954]
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=2053284096]
@@ -145,3 +151,19 @@ tile_set = SubResource("TileSet_h2yge")
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 
 [node name="leekEnemy" parent="enemyManager" unique_id=610025044 instance=ExtResource("6_7mycd")]
+
+[node name="CAULDRON" type="Node2D" parent="." unique_id=1111400856]
+
+[node name="HEALING" type="Area2D" parent="CAULDRON" unique_id=2056443926 groups=["healbox"]]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CAULDRON/HEALING" unique_id=1661192915]
+shape = SubResource("CircleShape2D_272bh")
+
+[node name="FIELD" type="StaticBody2D" parent="CAULDRON" unique_id=779257544]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CAULDRON/FIELD" unique_id=287222920]
+shape = SubResource("CircleShape2D_5vw27")

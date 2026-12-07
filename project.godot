@@ -15,10 +15,18 @@ run/main_scene="uid://oyrq3xn4x7u1"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
 [global_group]
 
 hurtbox=""
 player_hurtbox=""
+healbox=""
 
 [input]
 

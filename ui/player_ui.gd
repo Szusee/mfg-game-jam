@@ -4,6 +4,7 @@ extends Control
 @export var SPEED: Vector2 = Vector2.ZERO
 @export var HP: int = 3
 @export var LEEKS: int = 0
+@export var TIMER: float = 0
 
 @onready var dash_status: ProgressBar = $MarginContainer/VBoxContainer/MarginContainer/ProgressBar
 @onready var speed: Label = $MarginContainer/VBoxContainer/speed
@@ -11,6 +12,7 @@ extends Control
 @onready var hp_2: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp2
 @onready var hp_3: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp3
 @onready var leek_label: Label = $MarginContainer/VBoxContainer/HBoxContainer/leekLabel
+@onready var timer_label: Label = $CenterContainer/timer_label
 
 
 # Called when the node enters the scene tree for the first time.
@@ -43,3 +45,20 @@ func _process(_delta: float) -> void:
 			hp_3.visible = false
 	speed.text = str(SPEED.length()) + "px/s"
 	leek_label.text = str(LEEKS) + " Leeks"
+	
+	var seconds = int(fmod(TIMER, 60))
+	var minutes = int(TIMER / 60)
+	var ms = int(fmod(TIMER, 1) * 1000)
+
+	if seconds < 10:
+		timer_label.text = str(minutes) + ":0" + str(seconds)
+	else:
+		timer_label.text = str(minutes) + ":" + str(seconds)
+		
+	if ms > 99:
+		timer_label.text += "."+ str(ms)
+	elif ms >= 9:
+		timer_label.text += ".0" + str(ms)
+	else:
+		timer_label.text += ".00" + str(ms)
+	
