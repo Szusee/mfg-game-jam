@@ -56,5 +56,4 @@ func handle_damage() -> void:
 		for area in overlap:
 			if area.is_in_group("player_hurtbox"):
 				player.LEEKS += 1
-				player.COOKING_TIMER += 30
 				get_parent().remove_child(self)

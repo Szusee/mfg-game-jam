@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://caw1i6jgpi4b4" path="res://ui/pause_menu.tscn" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="6_7mycd"]
 [ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://disieikg2ypxa" path="res://cauldron.gd" id="8_kek77"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 8.0
@@ -79,6 +80,9 @@ radius = 120.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_5vw27"]
 radius = 320.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_kek77"]
+radius = 60.0
+
 [node name="Node2D" type="Node2D" unique_id=874472954]
 process_mode = 1
 
@@ -114,8 +118,8 @@ animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.49641466
 
-[node name="hitbox" type="Area2D" parent="player" unique_id=1460250136]
-collision_layer = 0
+[node name="hitbox" type="Area2D" parent="player" unique_id=1460250136 groups=["player_hitbox"]]
+collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player/hitbox" unique_id=805345193]
@@ -261,6 +265,10 @@ tile_set = SubResource("TileSet_h2yge")
 [node name="leekEnemy50" parent="enemyManager" unique_id=1805458639 instance=ExtResource("6_7mycd")]
 
 [node name="CAULDRON" type="Node2D" parent="." unique_id=1111400856]
+z_index = -1
+position = Vector2(0, -12)
+script = ExtResource("8_kek77")
+unlocked_food = Array[String](["Leek"])
 
 [node name="HEALING" type="Area2D" parent="CAULDRON" unique_id=2056443926 groups=["healbox"]]
 collision_layer = 2
@@ -278,3 +286,10 @@ shape = SubResource("CircleShape2D_5vw27")
 
 [node name="Sprite2D" type="Sprite2D" parent="CAULDRON" unique_id=56108465]
 texture = ExtResource("8_5vw27")
+
+[node name="collection" type="Area2D" parent="CAULDRON" unique_id=187826016]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CAULDRON/collection" unique_id=2141411722]
+shape = SubResource("CircleShape2D_kek77")

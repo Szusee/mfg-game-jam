@@ -69,7 +69,7 @@ func _process(_delta: float) -> void:
 		audio_stream_player.stop()
 		
 	var timer_scale = clampf(lerpf(1, 5, (5 - TIMER) / 5), 1, 5)
-	audio_stream_player.volume_linear = (5 - TIMER) / 5
+	audio_stream_player.volume_linear = clampf((5 - TIMER) / 5, 0, 1)
 	timer_label.add_theme_font_size_override("font_size", timer_scale * 32)
 	var red = Color(0.659, 0.0, 0.0, 1.0)
 	var white = Color(1.0, 1.0, 1.0, 1.0)
