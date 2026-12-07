@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bgccju4jawk3l" path="res://ui/player_ui.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://caw1i6jgpi4b4" path="res://ui/pause_menu.tscn" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="6_7mycd"]
+[ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 8.0
@@ -274,3 +275,6 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CAULDRON/FIELD" unique_id=287222920]
 shape = SubResource("CircleShape2D_5vw27")
+
+[node name="Sprite2D" type="Sprite2D" parent="CAULDRON" unique_id=56108465]
+texture = ExtResource("8_5vw27")
