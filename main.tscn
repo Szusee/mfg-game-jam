@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://pgtpgscx8uhf" path="res://assets/playeridle.png" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://bpmaspvxn46xi" path="res://assets/dust.png" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bgccju4jawk3l" path="res://ui/player_ui.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="6_7mycd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
 radius = 8.0
@@ -46,6 +47,9 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lquwl"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7mycd"]
 radius = 8.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
@@ -121,6 +125,12 @@ spread = 180.0
 initial_velocity_min = 148.51
 initial_velocity_max = 148.51
 
+[node name="hurtbox" type="Area2D" parent="player" unique_id=1118468428]
+position = Vector2(10, 0)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="player/hurtbox" unique_id=455241573]
+shape = SubResource("CircleShape2D_7mycd")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=496181043]
 
 [node name="playerUI" parent="CanvasLayer" unique_id=159004268 instance=ExtResource("4_1bvp3")]
@@ -133,3 +143,5 @@ tile_map_data = PackedByteArray("AAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAAAAAEAAAAAAAA
 tile_set = SubResource("TileSet_h2yge")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
+
+[node name="leekEnemy" parent="enemyManager" unique_id=610025044 instance=ExtResource("6_7mycd")]

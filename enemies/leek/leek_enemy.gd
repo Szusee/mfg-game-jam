@@ -8,11 +8,12 @@ var ATTACK_COOLDOWN: float = 1
 @onready var player: CharacterBody2D = %player
 @onready var center: RayCast2D = $center
 @onready var hurtbox: Area2D = $hurtbox
+@onready var hitbox: Area2D = $hitbox
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	position = Vector2(randf_range(-100, 300), -randf_range(40, 100))
+	position = Vector2(randf_range(-100, 500), -randf_range(100, 100))
 	pass # Replace with function body.
 
 var target_pos: Vector2 = Vector2.ZERO
@@ -44,5 +45,15 @@ func _physics_process(delta: float) -> void:
 		self.velocity.y += GRAVITY
 	move_and_slide()
 	
+	handle_damage()
+	
 	if position.y > 10000:
 		get_parent().remove_child(self)
+
+func handle_damage() -> void:
+	var overlap = hitbox.get_overlapping_areas()
+	if overlap.size() > 0:
+		for area in overlap:
+			if area.is_in_group("player_hurtbox"):
+				player.LEEKS += 1
+				get_parent().remove_child(self)

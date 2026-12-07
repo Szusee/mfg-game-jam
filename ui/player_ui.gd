@@ -3,12 +3,14 @@ extends Control
 @export var CAN_DASH: bool = false
 @export var SPEED: Vector2 = Vector2.ZERO
 @export var HP: int = 3
+@export var LEEKS: int = 0
 
 @onready var dash_status: ProgressBar = $MarginContainer/VBoxContainer/MarginContainer/ProgressBar
 @onready var speed: Label = $MarginContainer/VBoxContainer/speed
 @onready var hp_1: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp1
 @onready var hp_2: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp2
 @onready var hp_3: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp3
+@onready var leek_label: Label = $MarginContainer/VBoxContainer/HBoxContainer/leekLabel
 
 
 # Called when the node enters the scene tree for the first time.
@@ -40,3 +42,4 @@ func _process(_delta: float) -> void:
 			hp_2.visible = false
 			hp_3.visible = false
 	speed.text = str(SPEED.length()) + "px/s"
+	leek_label.text = str(LEEKS) + " Leeks"

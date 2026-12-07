@@ -2,6 +2,7 @@ extends CharacterBody2D
 @onready var player_sprite: AnimatedSprite2D = $playerSprite
 @onready var hitbox: Area2D = $hitbox
 @onready var landing_particles: CPUParticles2D = $landingParticles
+@onready var hurtbox: Area2D = $hurtbox
 
 const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
@@ -32,6 +33,13 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 @export var INVINCIBILITY: float = 1
 @export var HP: int = 3
 
+@export_category("Attack Stuff")
+@export var ATTACK_COOLDOWN: float = 0.2
+@export var ATTACK_ACTIVE: float = 0.1
+
+@export_category("Inventory")
+@export var LEEKS: int = 0
+
 # Called when the node enters the scene tree for the first time.a
 func _ready() -> void:
 	pass # Replace with function body.
@@ -49,11 +57,13 @@ func _physics_process(delta: float) -> void:
 	%playerUI.CAN_DASH = canDash
 	%playerUI.SPEED = velocity
 	%playerUI.HP = HP
+	%playerUI.LEEKS = LEEKS
 	
 	move_and_slide()
 	
 	jumpbuffertime -= delta
 	handle_hitbox(delta)
+	handle_attack(delta)
 
 var canDash: bool = false
 
@@ -176,3 +186,17 @@ func handle_hitbox(delta: float) -> void:
 		if area.is_in_group("hurtbox"):
 			HP -= 1
 			invincibilityTime = INVINCIBILITY
+
+var attack_cooldown: float = 0.0
+
+func handle_attack(delta: float) -> void:
+	attack_cooldown -= delta
+	if attack_cooldown < ATTACK_COOLDOWN && attack_cooldown > 0.0:
+		hurtbox.remove_from_group("player_hurtbox")
+	if Input.is_action_just_pressed("attack") && attack_cooldown <= 0.0:
+		attack_cooldown = ATTACK_COOLDOWN + ATTACK_ACTIVE
+		if player_sprite.flip_h:
+			hurtbox.position.x = -10
+		else:
+			hurtbox.position.x = 10
+		hurtbox.add_to_group("player_hurtbox")
