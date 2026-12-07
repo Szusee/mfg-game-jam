@@ -69,12 +69,18 @@ func _physics_process(delta: float) -> void:
 	
 	jumpbuffertime -= delta
 	COOKING_TIMER -= delta
+	if COOKING_TIMER <= 5:
+		COOKING_TIMER += delta/2
+	if COOKING_TIMER <= 1.5:
+		COOKING_TIMER += delta/4
+	if COOKING_TIMER <= 0.5:
+		COOKING_TIMER += delta/8
+	
 	if COOKING_TIMER <= 0.0 || HP <= 0:
 		COOKING_TIMER = 0.0
-		enemy_manager.process_mode = Node.PROCESS_MODE_DISABLED
-		self.process_mode = Node.PROCESS_MODE_DISABLED
 		%playerUI.visible = false
 		pause_menu.visible = true
+		self.get_tree().paused = true
 	
 	handle_hitbox(delta)
 	handle_attack(delta)

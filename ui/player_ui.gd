@@ -13,6 +13,7 @@ extends Control
 @onready var hp_3: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp3
 @onready var leek_label: Label = $MarginContainer/VBoxContainer/HBoxContainer/leekLabel
 @onready var timer_label: Label = $CenterContainer/timer_label
+@onready var audio_stream_player: AudioStreamPlayer = $CenterContainer/timer_label/AudioStreamPlayer
 
 
 # Called when the node enters the scene tree for the first time.
@@ -49,7 +50,7 @@ func _process(_delta: float) -> void:
 	var seconds = int(fmod(TIMER, 60))
 	var minutes = int(TIMER / 60)
 	var ms = int(fmod(TIMER, 1) * 1000)
-
+	
 	if seconds < 10:
 		timer_label.text = str(minutes) + ":0" + str(seconds)
 	else:
@@ -61,4 +62,18 @@ func _process(_delta: float) -> void:
 		timer_label.text += ".0" + str(ms)
 	else:
 		timer_label.text += ".00" + str(ms)
+		
+	if TIMER < 5 && !audio_stream_player.playing:
+		audio_stream_player.play()
+	elif TIMER >= 5:
+		audio_stream_player.stop()
+		
+	var timer_scale = clampf(lerpf(1, 5, (5 - TIMER) / 5), 1, 5)
+	audio_stream_player.volume_linear = (5 - TIMER) / 5
+	timer_label.add_theme_font_size_override("font_size", timer_scale * 32)
+	var red = Color(0.659, 0.0, 0.0, 1.0)
+	var white = Color(1.0, 1.0, 1.0, 1.0)
+	var percent = clampf((10 - TIMER) / 5, 0, 1)
+	var timer_color = white.lerp(red, percent)
 	
+	timer_label.add_theme_color_override("font_color", timer_color)

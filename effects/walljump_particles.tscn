@@ -10,14 +10,15 @@ point_count = 2
 
 [node name="walljumpParticles" type="CPUParticles2D" unique_id=205600800]
 rotation = -3.1415927
+amount = 256
 texture = ExtResource("1_6pw1h")
 explosiveness = 1.0
 emission_shape = 3
 emission_rect_extents = Vector2(1.01, 8)
 spread = 74.85
-initial_velocity_min = 168.32
-initial_velocity_max = 168.32
-angular_velocity_min = -114.06
+initial_velocity_min = 49.51
+initial_velocity_max = 247.53
+angular_velocity_min = -85.54
 angular_velocity_max = 57.03
 angle_min = -720.0
 angle_max = 720.0

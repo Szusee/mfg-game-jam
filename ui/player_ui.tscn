@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bocmecfmh4pis" path="res://ui/player_ui.gd" id="1_cfom6"]
 [ext_resource type="Texture2D" uid="uid://duef2tuoni60k" path="res://assets/heart_full.png" id="2_ehg4m"]
 [ext_resource type="Texture2D" uid="uid://d2d0orv8ncmn6" path="res://assets/heart_empty.png" id="3_iwa1g"]
+[ext_resource type="AudioStream" uid="uid://dbsut5b32p06x" path="res://assets/alarm.wav" id="4_iwa1g"]
 
 [node name="playerUI" type="Control" unique_id=159004268]
 layout_mode = 3
@@ -108,9 +109,15 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
+offset_left = -73.0
+offset_right = 73.0
+offset_bottom = 45.0
 grow_horizontal = 2
 
 [node name="timer_label" type="Label" parent="CenterContainer" unique_id=331093603]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "00:00.000"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CenterContainer/timer_label" unique_id=773192863]
+stream = ExtResource("4_iwa1g")
