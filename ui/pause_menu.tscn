@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://caw1i6jgpi4b4"]
+
+[node name="pause_menu" type="Control" unique_id=87267434]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=68836124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer" unique_id=75107562]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "L bozo"

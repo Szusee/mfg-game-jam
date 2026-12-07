@@ -3,6 +3,8 @@ extends CharacterBody2D
 @onready var hitbox: Area2D = $hitbox
 @onready var landing_particles: CPUParticles2D = $landingParticles
 @onready var hurtbox: Area2D = $hurtbox
+@onready var enemy_manager: Node2D = $"../enemyManager"
+@onready var pause_menu: CanvasLayer = $"../PauseMenu"
 
 const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
@@ -67,8 +69,13 @@ func _physics_process(delta: float) -> void:
 	
 	jumpbuffertime -= delta
 	COOKING_TIMER -= delta
-	if COOKING_TIMER <= 0.0:
+	if COOKING_TIMER <= 0.0 || HP <= 0:
 		COOKING_TIMER = 0.0
+		enemy_manager.process_mode = Node.PROCESS_MODE_DISABLED
+		self.process_mode = Node.PROCESS_MODE_DISABLED
+		%playerUI.visible = false
+		pause_menu.visible = true
+	
 	handle_hitbox(delta)
 	handle_attack(delta)
 
