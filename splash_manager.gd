@@ -1,0 +1,17 @@
+extends Node2D
+
+@export var SPLASH_SCENE: PackedScene
+
+var totally_arbitrary_vector: Vector2 = Vector2(82456235, 1294280340)
+
+func splash(text: String, position: Vector2 = %player.position, lifetime: float = 1.0) -> void:
+	var inst = SPLASH_SCENE.instantiate()
+	inst.position = position
+	inst.init(text, lifetime)
+	add_child(inst)
+	
+func delay_splash(text: String, delay: float = 1.0, position: Vector2 = Vector2(6767, 6767), lifetime: float = 1.0) -> void:
+	await get_tree().create_timer(delay).timeout
+	if position == Vector2(6767, 6767):
+		position = %player.position
+	splash(text, position, lifetime)

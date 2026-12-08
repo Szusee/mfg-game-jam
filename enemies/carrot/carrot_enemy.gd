@@ -121,5 +121,6 @@ func handle_damage() -> void:
 			if area.is_in_group("player_hurtbox"):
 				player.CARROTS += 1
 				player.trigger_post_kill(position)
+				player.splash("+1 Carrot", position)
 				spawn_death_fx()
 				get_parent().remove_child(self)

@@ -57,7 +57,11 @@ func handle_collection() -> void:
 			if in_cauldron.get(ingredient, 0) < recipe[ingredient]:
 				completeRecipe = false
 		if completeRecipe:
+			%splashManager.delay_splash("Completed Recipe!", 0.2)
+			var delay = 0.2
 			for ingredient in recipe.keys():
+				delay += 0.2
+				%splashManager.delay_splash("-" + str(recipe[ingredient]) + " " + ingredient, delay)
 				in_cauldron[ingredient] -= recipe[ingredient]
 				recipes.erase(recipe)
 			generate_recipe()

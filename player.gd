@@ -231,15 +231,23 @@ var invincibilityTime: float = 0.0
 
 func handle_hitbox(delta: float) -> void:
 	if invincibilityTime > 0.0:
+		var dmgflash = invincibilityTime / INVINCIBILITY / 4
+		var alpha = 1.0 if Time.get_ticks_msec() % 50 > 25 else 0.0
+		player_sprite.modulate = Color(1, 1 - dmgflash, 1 - dmgflash, alpha)
 		invincibilityTime -= delta
-		return
+	else:
+		player_sprite.modulate = Color(1, 1, 1, 1)
+		
 	var overlapping_areas = hitbox.get_overlapping_areas()
 	for area in overlapping_areas:
-		if area.is_in_group("hurtbox"):
-			HP -= 1
-			invincibilityTime = INVINCIBILITY
-			break
+		if invincibilityTime <= 0.0:
+			if area.is_in_group("hurtbox"):
+				HP -= 1
+				invincibilityTime = INVINCIBILITY
 		if area.is_in_group("healbox"):
+			invincibilityTime = -1
+			if HP != 3:
+				splash("FULL HEAL!!!")
 			HP = 3
 
 var attack_cooldown: float = 0.0
@@ -274,3 +282,6 @@ func trigger_post_kill(position: Vector2) -> void:
 func _on_bounce_body_entered(body: Node2D) -> void:
 	jumpstate = true
 	velocity.y = -650
+	
+func splash(text: String, position: Vector2 = self.position, lifetime: float = 1.0) -> void:
+	%splashManager.splash(text, position, lifetime)
