@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bpmaspvxn46xi" path="res://assets/dust.png" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bgccju4jawk3l" path="res://ui/player_ui.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://caw1i6jgpi4b4" path="res://ui/pause_menu.tscn" id="5_272bh"]
+[ext_resource type="Texture2D" uid="uid://c5lghhcvhft1h" path="res://assets/atkslash.png" id="5_efxa6"]
 [ext_resource type="PackedScene" uid="uid://bfignf50jt6ic" path="res://enemies/carrot/carrot_enemy.tscn" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://disieikg2ypxa" path="res://cauldron.gd" id="8_kek77"]
@@ -142,8 +143,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_lquwl"]
 radius = 8.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_7mycd"]
-radius = 8.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4c57u"]
+radius = 12.0
+height = 40.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
 size = Vector2(20, 6)
@@ -191,6 +193,8 @@ ACCELERATION = 20.0
 MAX_SPEED = 250.0
 GRAVITY = 25.0
 JUMP_FORCE = 300.0
+DASH_JUMP_BUFFER = 0.2
+DASH_JUMP_SPEED = 500.0
 WALLJUMP_VERT_FORCE = 300.0
 WALLJUMP_HORIZ_FORCE = 200.0
 WALLJUMP_BOUNCE_MULT = 1.0
@@ -237,10 +241,10 @@ initial_velocity_min = 148.51
 initial_velocity_max = 148.51
 
 [node name="hurtbox" type="Area2D" parent="player" unique_id=1118468428]
-position = Vector2(10, 0)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="player/hurtbox" unique_id=455241573]
-shape = SubResource("CircleShape2D_7mycd")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4c57u")
 
 [node name="bounce" type="Area2D" parent="player" unique_id=1355366335]
 collision_layer = 8
@@ -249,6 +253,17 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player/bounce" unique_id=1484168617]
 position = Vector2(0, 7)
 shape = SubResource("RectangleShape2D_4c57u")
+
+[node name="attackSlashRight" type="Sprite2D" parent="player" unique_id=939383997]
+visible = false
+position = Vector2(20, 0)
+texture = ExtResource("5_efxa6")
+
+[node name="attackSlashLeft" type="Sprite2D" parent="player" unique_id=713623081]
+visible = false
+position = Vector2(-20, 0)
+texture = ExtResource("5_efxa6")
+flip_h = true
 
 [node name="Hud" type="CanvasLayer" parent="." unique_id=496181043]
 
@@ -271,6 +286,27 @@ tile_set = SubResource("TileSet_h2yge")
 
 [node name="CarrotEnemy" parent="enemyManager" unique_id=1922632480 instance=ExtResource("8_4c57u")]
 position = Vector2(511, -217)
+MOVE_SPEED = 125
+
+[node name="CarrotEnemy2" parent="enemyManager" unique_id=1413304577 instance=ExtResource("8_4c57u")]
+position = Vector2(642, -210)
+MOVE_SPEED = 125
+
+[node name="CarrotEnemy3" parent="enemyManager" unique_id=154726060 instance=ExtResource("8_4c57u")]
+position = Vector2(540, -193)
+MOVE_SPEED = 125
+
+[node name="CarrotEnemy4" parent="enemyManager" unique_id=1199690338 instance=ExtResource("8_4c57u")]
+position = Vector2(614, -244)
+MOVE_SPEED = 125
+
+[node name="CarrotEnemy5" parent="enemyManager" unique_id=1254460529 instance=ExtResource("8_4c57u")]
+position = Vector2(567, -264)
+MOVE_SPEED = 125
+
+[node name="CarrotEnemy6" parent="enemyManager" unique_id=1449095770 instance=ExtResource("8_4c57u")]
+position = Vector2(742, -228)
+MOVE_SPEED = 125
 
 [node name="CAULDRON" type="Node2D" parent="." unique_id=1111400856]
 z_index = -1

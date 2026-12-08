@@ -12,11 +12,16 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 @export var ACCELERATION: float = 10
 @export var MAX_SPEED: float = 100
 @export var FRICTION: float = 0.5
-@export var DASH_LOSS: float = 0.9
+
 @export_category("Vertical")
 @export var GRAVITY: float = 100
 @export var JUMP_FORCE: float = 100
 @export_range(0.0, 1.0) var JUMP_GRAV_MULT = 0.5
+
+@export_category("Dashes")
+@export var DASH_LOSS: float = 0.9
+@export var DASH_JUMP_BUFFER: float = 0.1
+@export var DASH_JUMP_SPEED: float = 100
 
 @export_category("Walljumps")
 @export var WALLJUMP_VERT_FORCE: float = 100
@@ -38,6 +43,7 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 @export_category("Attack Stuff")
 @export var ATTACK_COOLDOWN: float = 0.2
 @export var ATTACK_ACTIVE: float = 0.1
+@export var POST_KILL_VLAUNCH: float = 150
 
 @export_category("Inventory")
 @export var LEEKS: int = 0
@@ -45,6 +51,11 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
 @export_category("Cooking")
 @export var COOKING_TIMER: float = 60
+
+@onready var attackSlashLeft = $attackSlashLeft
+@onready var attackSlashRight = $attackSlashRight
+
+var attackDir = -1
 
 # Called when the node enters the scene tree for the first time.a
 func _ready() -> void:
@@ -69,6 +80,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	dashJumpTimer -= delta
 	jumpbuffertime -= delta
 	COOKING_TIMER -= delta
 	if COOKING_TIMER <= 5:
@@ -88,28 +100,34 @@ func _physics_process(delta: float) -> void:
 	handle_attack(delta)
 
 var canDash: bool = false
+var dashJumpTimer: float = 0.0
+var dashDir = 1
 
 func movement_dash() -> void:
 	var justDashed: bool = false
 	
 	if(canDash && Input.is_action_just_pressed("move_dash")):
+		dashDir = sign(Input.get_axis("move_left", "move_right"))
+		
 		if is_on_floor():
 			var particles1 = WALLJUMP_PARTICLES.instantiate()
 			particles1.position.y = 4
 			particles1.rotation_degrees = -90
 			add_child(particles1)
-		move_and_collide(Vector2(Input.get_axis("move_left", "move_right"), 0) * 50)
+		move_and_collide(Vector2(dashDir, 0) * 50)
 		if is_on_floor():
 			var particles2 = WALLJUMP_PARTICLES.instantiate()
 			particles2.position.y = 4
 			particles2.rotation_degrees = -90
 			add_child(particles2)
-		if sign(velocity.x) != sign(Input.get_axis("move_left", "move_right")):
+		if sign(velocity.x) != dashDir:
 			velocity.x = -DASH_LOSS * velocity.x
 		else:
-			velocity.x += Input.get_axis("move_left", "move_right") * 50
+			velocity.x += dashDir * 50
 		canDash = false
 		justDashed = true
+		
+		dashJumpTimer = DASH_JUMP_BUFFER
 	
 	if(is_on_floor() && !justDashed):
 		canDash = true
@@ -124,8 +142,8 @@ func movement_horiz(delta: float) -> void:
 	else:
 		# xaccel cant push velocity over cap
 		var xvelold = velocity.x
-		
-		if abs(xvelold) <= MAX_SPEED:
+				
+		if abs(xvelold) <= MAX_SPEED or (sign(velocity.x) != sign(xinput) and sign(xinput) != 0):
 			velocity.x += xinput * ACCELERATION
 			velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 		elif is_on_floor():
@@ -155,6 +173,10 @@ func movement_vert(delta: float) -> void:
 		jumpstate = false
 	
 	if floortime > 0 and jumpbuffertime > 0:
+		if dashJumpTimer > 0:
+			velocity.x = DASH_JUMP_SPEED * dashDir
+			canDash = false
+		
 		floortime = -1
 		jumpbuffertime = -1
 		jumpstate = true
@@ -221,16 +243,29 @@ var attack_cooldown: float = 0.0
 
 func handle_attack(delta: float) -> void:
 	attack_cooldown -= delta
-	if attack_cooldown < ATTACK_COOLDOWN && attack_cooldown > 0.0:
+	if attack_cooldown < ATTACK_COOLDOWN:
+		attackSlashLeft.visible = false
+		attackSlashRight.visible = false
 		hurtbox.remove_from_group("player_hurtbox")
-	if Input.is_action_just_pressed("attack") && attack_cooldown <= 0.0:
-		attack_cooldown = ATTACK_COOLDOWN + ATTACK_ACTIVE
-		if player_sprite.flip_h:
-			hurtbox.position.x = -10
-		else:
-			hurtbox.position.x = 10
-		hurtbox.add_to_group("player_hurtbox")
+	if attack_cooldown < 0.0:
+		var left = Input.is_action_just_pressed("attack_left")
+		var right = Input.is_action_just_pressed("attack_right")
+		
+		if left:
+			attackSlashLeft.visible = true
+			attackDir = -1
+		elif right:
+			attackSlashRight.visible = true
+			attackDir = 1
+		
+		if left or right:
+			attack_cooldown = ATTACK_COOLDOWN + ATTACK_ACTIVE
+			hurtbox.position.x = attackDir * 20
+			hurtbox.add_to_group("player_hurtbox")
 
+func trigger_post_kill(position: Vector2) -> void:
+	if not is_on_floor():
+		velocity.y = min(-POST_KILL_VLAUNCH, velocity.y)
 
 func _on_bounce_body_entered(body: Node2D) -> void:
 	velocity.y = -650
