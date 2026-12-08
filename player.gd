@@ -242,7 +242,7 @@ func handle_hitbox(delta: float) -> void:
 	for area in overlapping_areas:
 		if invincibilityTime <= 0.0:
 			if area.is_in_group("hurtbox"):
-				#HP -= 1
+				HP -= 1
 				invincibilityTime = INVINCIBILITY
 				if area.is_in_group("carrotlaunch"):
 					velocity += Vector2.from_angle(area.global_rotation + PI / 2) * 400 + Vector2.UP * 200
