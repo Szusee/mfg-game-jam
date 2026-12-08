@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var hurtbox: Area2D = $hurtbox
 @onready var enemy_manager: Node2D = $"../enemyManager"
 @onready var pause_menu: CanvasLayer = $"../PauseMenu"
+@onready var jumpParticles = $jumpParticles
 
 const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
@@ -181,6 +182,8 @@ func movement_vert(delta: float) -> void:
 		jumpbuffertime = -1
 		jumpstate = true
 		velocity.y = -JUMP_FORCE
+		
+		jumpParticles.emitting = true
 	
 	if jumpstate:
 		if !Input.is_action_pressed("move_up"):

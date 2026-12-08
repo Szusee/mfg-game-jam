@@ -29,8 +29,12 @@ var air_time: float = 0
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hurtbox: Area2D = $hurtbox
 @onready var hitbox: Area2D = $hitbox
+@onready var particles = $particles
+@onready var landingParticles = $landingParticles
 
 func _physics_process(delta: float) -> void:
+	particles.emitting = state == State.SHOOTING
+	
 	match state:
 		State.WALKING:
 			if rotation != 0:
@@ -89,6 +93,7 @@ func _physics_process(delta: float) -> void:
 				state = State.WALKING
 				cooldown = COOLDOWN
 				hurtbox.remove_from_group("hurtbox")
+				landingParticles.emitting = true
 	
 	cooldown -= delta
 	move_and_slide()

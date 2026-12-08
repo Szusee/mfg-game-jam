@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://me1i02qu1643" path="res://enemies/carrot/carrot.png" id="1_5vhcb"]
 [ext_resource type="Texture2D" uid="uid://dvk25b61fkfa4" path="res://enemies/carrot/carrotjump.png" id="2_2j4of"]
 [ext_resource type="Texture2D" uid="uid://djqs7sqjna0pd" path="res://enemies/carrot/carrotcharge.png" id="3_mnxu1"]
+[ext_resource type="Texture2D" uid="uid://dvpydpcuxeivg" path="res://assets/airparticle.png" id="5_lyqrm"]
+[ext_resource type="Texture2D" uid="uid://bpmaspvxn46xi" path="res://assets/dust.png" id="6_qvgeh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1dw7f"]
 radius = 5.0
@@ -159,6 +161,10 @@ height = 36.0
 radius = 4.0
 height = 32.0
 
+[sub_resource type="Curve" id="Curve_qvgeh"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.78807944, 1), -4.3903898e-07, -4.3903898e-07, 0, 0, Vector2(1, 0), -3.3515346, 0.0, 0, 0]
+point_count = 3
+
 [node name="CarrotEnemy" type="CharacterBody2D" unique_id=1922632480]
 collision_layer = 2
 collision_mask = 3
@@ -167,6 +173,7 @@ MOVE_SPEED = 250
 JUMP_CHARGE_TIME = 0.5
 CHARGE_TIME = 0.5
 MAX_AIR_TIME = 1.5
+LAUNCH_FORCE = 300
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=574378650]
 shape = SubResource("CapsuleShape2D_1dw7f")
@@ -187,3 +194,38 @@ shape = SubResource("CapsuleShape2D_2j4of")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1932733551]
 shape = SubResource("CapsuleShape2D_mnxu1")
+
+[node name="particles" type="CPUParticles2D" parent="." unique_id=877112435]
+position = Vector2(0, -15.125)
+emitting = false
+amount = 100
+texture = ExtResource("5_lyqrm")
+emission_shape = 3
+emission_rect_extents = Vector2(3.405, 0.29)
+direction = Vector2(0, -1)
+spread = 5.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 40.0
+initial_velocity_max = 80.0
+angular_velocity_min = -30.0
+angular_velocity_max = 30.0
+damping_min = 100.0
+damping_max = 100.0
+scale_amount_min = 0.2
+scale_amount_max = 0.8
+scale_amount_curve = SubResource("Curve_qvgeh")
+color = Color(0.737193, 0.7371929, 0.7371929, 1)
+
+[node name="landingParticles" type="CPUParticles2D" parent="." unique_id=1736279141]
+position = Vector2(0, 18)
+rotation = -1.5707964
+emitting = false
+amount = 24
+texture = ExtResource("6_qvgeh")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(0.615, 7.57)
+spread = 180.0
+initial_velocity_max = 150.0
