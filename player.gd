@@ -117,6 +117,8 @@ func movement_horiz(delta: float) -> void:
 	
 	if abs(xinput) < 0.1:
 		velocity.x *= 0.9
+		if !player_sprite.is_playing() || player_sprite.animation != "idle":
+			player_sprite.play("idle")
 	else:
 		# xaccel cant push velocity over cap
 		var xvelold = velocity.x
@@ -126,6 +128,9 @@ func movement_horiz(delta: float) -> void:
 			velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 		elif is_on_floor():
 			velocity.x -= FRICTION * GRAVITY * delta * sign(velocity.x)
+		
+		if !player_sprite.is_playing() || player_sprite.animation != "walk":
+			player_sprite.play("walk")
 	
 	player_sprite.flip_h = true if sign(velocity.x) < 0 else false;
 
@@ -206,6 +211,7 @@ func handle_hitbox(delta: float) -> void:
 		if area.is_in_group("hurtbox"):
 			HP -= 1
 			invincibilityTime = INVINCIBILITY
+			break
 		if area.is_in_group("healbox"):
 			HP = 3
 
