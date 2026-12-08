@@ -13,10 +13,9 @@ extends Control
 @onready var hp_1: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp1
 @onready var hp_2: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp2
 @onready var hp_3: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp3
-@onready var leek_label: Label = $MarginContainer/VBoxContainer/HBoxContainer/leekLabel
-@onready var timer_label: Label = $CenterContainer/timer_label
-@onready var audio_stream_player: AudioStreamPlayer = $CenterContainer/timer_label/AudioStreamPlayer
-@onready var recipes_container: HBoxContainer = $MarginContainer/VBoxContainer/recipesContainer
+@onready var timer_label: Label = $MarginContainer/CenterContainer/timer_label
+@onready var audio_stream_player: AudioStreamPlayer = $MarginContainer/CenterContainer/timer_label/AudioStreamPlayer
+@onready var recipes_container: HBoxContainer = $MarginContainer/recipesContainer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,8 +45,8 @@ func _process(_delta: float) -> void:
 			hp_1.visible = false
 			hp_2.visible = false
 			hp_3.visible = false
+	
 	speed.text = str(SPEED.length()) + "px/s"
-	leek_label.text = str(LEEKS) + " Leeks"
 	
 	var seconds = int(fmod(TIMER, 60))
 	var minutes = int(TIMER / 60)

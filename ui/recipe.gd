@@ -8,22 +8,40 @@ extends Control
 @onready var label1: Label = $CenterContainer/VBoxContainer/ingredient1/Label
 @onready var label2: Label = $CenterContainer/VBoxContainer/ingredient2/Label
 
+@onready var texture_rect0: TextureRect = $CenterContainer/VBoxContainer/ingredient0/TextureRect
+@onready var texture_rect1: TextureRect = $CenterContainer/VBoxContainer/ingredient1/TextureRect
+@onready var texture_rect2: TextureRect = $CenterContainer/VBoxContainer/ingredient2/TextureRect
+
+const CARROT_COUNTER = preload("uid://dpvi4e1uxfr6p")
+const LEEK_COUNTER = preload("uid://ca3gjm88j7b1e")
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
+func get_image(ingredient: String):
+	match ingredient:
+		"Leek": return LEEK_COUNTER
+		"Carrot": return CARROT_COUNTER
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if ingredient_names.size() > 0:
-		label0.text = ingredient_names[0] + " " + str(ingredient_counts.get(ingredient_names[0], 0)) + "/" + str(ingredient_targets[0])
+		texture_rect0.texture = get_image(ingredient_names[0])
+		label0.text = str(ingredient_counts.get(ingredient_names[0], 0)) + "/" + str(ingredient_targets[0])
 	else:
+		texture_rect0.texture = null
 		label0.text = ""
 	if ingredient_names.size() > 1:
-		label1.text = ingredient_names[1] + " " + str(ingredient_counts.get(ingredient_names[1], 0)) + "/" + str(ingredient_targets[1])
+		texture_rect1.texture = get_image(ingredient_names[1])
+		label1.text = str(ingredient_counts.get(ingredient_names[1], 0)) + "/" + str(ingredient_targets[1])
 	else:
+		texture_rect1.texture = null
 		label1.text = ""
 	if ingredient_names.size() > 2:
-		label2.text = ingredient_names[2] + " " + str(ingredient_counts.get(ingredient_names[2], 0)) + "/" + str(ingredient_targets[2])
+		texture_rect2.texture = get_image(ingredient_names[2])
+		label2.text = str(ingredient_counts.get(ingredient_names[2], 0)) + "/" + str(ingredient_targets[2])
 	else:
+		texture_rect2.texture = null
 		label2.text = ""
