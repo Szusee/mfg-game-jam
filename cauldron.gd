@@ -47,7 +47,9 @@ func _ready() -> void:
 func handle_collection() -> void:
 	if "Leek" in unlocked_food:
 		in_cauldron["Leek"] = in_cauldron.get("Leek", 0) + %player.LEEKS
+		in_cauldron["Carrot"] = in_cauldron.get("Carrot", 0) + %player.CARROTS
 		%player.LEEKS = 0
+		%player.CARROTS = 0
 	
 	for recipe in recipes:
 		var completeRecipe = true

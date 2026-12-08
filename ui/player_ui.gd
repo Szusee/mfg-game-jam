@@ -4,6 +4,7 @@ extends Control
 @export var SPEED: Vector2 = Vector2.ZERO
 @export var HP: int = 3
 @export var LEEKS: int = 0
+@export var CARROTS: int = 0
 @export var TIMER: float = 0
 @export var RECIPES: Array[Dictionary] = []
 @export var COLLECTED: Dictionary[String, int] = {}

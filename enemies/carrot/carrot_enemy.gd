@@ -8,21 +8,24 @@ extends CharacterBody2D
 @export var JUMP_FORCE_MIN = 500
 @export var JUMP_FORCE_MAX = 700
 
+@export var JUMP_CHARGE_TIME = 1.0
 @export var CHARGE_TIME = 1.0
 
 @export var COOLDOWN = 1.0
 
 @export var LAUNCH_FORCE = 500
 
-enum State { WALKING, JUMPING, CHARGING, SHOOTING }
+enum State { WALKING, JUMPSTART, JUMPING, CHARGING, SHOOTING }
 
 var state = State.WALKING
 
 var charge_time: float = 0
+var jump_charge_time: float = 0
 var cooldown: float = 0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hurtbox: Area2D = $hurtbox
+@onready var hitbox: Area2D = $hitbox
 
 func _physics_process(delta: float) -> void:
 	match state:
@@ -30,33 +33,57 @@ func _physics_process(delta: float) -> void:
 			velocity.x = sign(position.x - %player.position.x) * MOVE_SPEED
 			velocity.y = 0.0 if is_on_floor() else velocity.y + GRAVITY 
 			
+			animated_sprite_2d.flip_h = sign(velocity.x) == -1
+			
 			if cooldown < 0:
 				if abs(position.x - %player.position.x) > ACTIVATION_DISTANCE:
-					state = State.JUMPING
+					animated_sprite_2d.play("jump", 1 / JUMP_CHARGE_TIME)
+					animated_sprite_2d.flip_h = false
+					state = State.JUMPSTART
+					jump_charge_time = JUMP_CHARGE_TIME
 					velocity.x = 0
-					velocity.y = -randf_range(JUMP_FORCE_MIN, JUMP_FORCE_MAX)
+					velocity.y = 0
+		State.JUMPSTART:
+			if jump_charge_time > 0:
+				jump_charge_time -= delta
+			else:
+				animated_sprite_2d.play("airborne")
+				state = State.JUMPING
+				velocity.x = 0
+				velocity.y = -randf_range(JUMP_FORCE_MIN, JUMP_FORCE_MAX)
 		State.JUMPING:
 			velocity.y += GRAVITY
 			if velocity.y > 0:
+				animated_sprite_2d.play("charge", 1 / CHARGE_TIME)
 				state = State.CHARGING
 				charge_time = CHARGE_TIME
 		State.CHARGING:
 			velocity = Vector2()
+			var targetrot = position.angle_to_point(%player.position) - PI / 2
+			rotation = lerp_angle(targetrot, 0.0, charge_time / CHARGE_TIME)
 			if charge_time > 0:
 				charge_time -= delta
 			else:
 				state = State.SHOOTING
+				animated_sprite_2d.play("airborne")
 				velocity = (%player.position - position).normalized() * LAUNCH_FORCE
-				print(rotation_degrees)
 				hurtbox.add_to_group("hurtbox")
 		State.SHOOTING:
 			if is_on_ceiling() or is_on_wall() or is_on_floor():
+				animated_sprite_2d.play("walk")
 				state = State.WALKING
 				cooldown = COOLDOWN
 				hurtbox.remove_from_group("hurtbox")
+				rotation = 0
 	
 	cooldown -= delta
-	
-	animated_sprite_2d.flip_h = false if(sign(velocity.x) < -1) else true
-	
 	move_and_slide()
+	handle_damage()
+	
+func handle_damage() -> void:
+	var overlap = hitbox.get_overlapping_areas()
+	if overlap.size() > 0:
+		for area in overlap:
+			if area.is_in_group("player_hurtbox"):
+				%player.CARROTS += 1
+				get_parent().remove_child(self)

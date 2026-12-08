@@ -41,6 +41,7 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
 @export_category("Inventory")
 @export var LEEKS: int = 0
+@export var CARROTS: int = 0
 
 @export_category("Cooking")
 @export var COOKING_TIMER: float = 60
@@ -63,6 +64,7 @@ func _physics_process(delta: float) -> void:
 	%playerUI.SPEED = velocity
 	%playerUI.HP = HP
 	%playerUI.LEEKS = LEEKS
+	%playerUI.CARROTS = CARROTS
 	%playerUI.TIMER = COOKING_TIMER
 	
 	move_and_slide()
