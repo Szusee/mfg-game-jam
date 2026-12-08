@@ -5,7 +5,7 @@ var MAX_SPEED: float = 250
 var JUMP_POWER: float = 750
 var ATTACK_COOLDOWN: float = 1
 
-@onready var player: CharacterBody2D = %player
+var player: CharacterBody2D
 @onready var center: RayCast2D = $center
 @onready var hurtbox: Area2D = $hurtbox
 @onready var hitbox: Area2D = $hitbox
@@ -14,7 +14,7 @@ var ATTACK_COOLDOWN: float = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	position = Vector2(randf_range(-100, 500), -randf_range(100, 100))
+	# position = Vector2(randf_range(-100, 500), -randf_range(100, 100))
 	pass # Replace with function body.
 
 var target_pos: Vector2 = Vector2.ZERO
