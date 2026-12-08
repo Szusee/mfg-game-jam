@@ -319,7 +319,6 @@ scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_ycdy4")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
-position = Vector2(63, -75)
 script = ExtResource("4_ycdy4")
 TARGET_ENEMY_COUNT = 20
 X_MIN = -1000.0

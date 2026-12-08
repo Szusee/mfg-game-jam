@@ -272,4 +272,5 @@ func trigger_post_kill(position: Vector2) -> void:
 		velocity.y = min(-POST_KILL_VLAUNCH, velocity.y)
 
 func _on_bounce_body_entered(body: Node2D) -> void:
+	jumpstate = true
 	velocity.y = -650

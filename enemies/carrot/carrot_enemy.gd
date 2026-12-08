@@ -110,6 +110,8 @@ func spawn_death_fx() -> void:
 	inst.global_position = global_position
 	inst.global_rotation = global_rotation
 	get_parent().add_child(inst)
+	particles.reparent(inst)
+	particles.emitting = false
 	inst.init(player.position)
 	
 func handle_damage() -> void:
