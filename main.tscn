@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bpmaspvxn46xi" path="res://assets/dust.png" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bgccju4jawk3l" path="res://ui/player_ui.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://caw1i6jgpi4b4" path="res://ui/pause_menu.tscn" id="5_272bh"]
-[ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bfignf50jt6ic" path="res://enemies/carrot/carrot_enemy.tscn" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://disieikg2ypxa" path="res://cauldron.gd" id="8_kek77"]
 
@@ -97,7 +97,7 @@ JUMP_FORCE = 300.0
 WALLJUMP_VERT_FORCE = 300.0
 WALLJUMP_HORIZ_FORCE = 200.0
 WALLJUMP_BOUNCE_MULT = 1.0
-COOKING_TIMER = 5.0
+COOKING_TIMER = 9999.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=2001476360]
 shape = SubResource("CircleShape2D_0xm2m")
@@ -164,111 +164,14 @@ tile_set = SubResource("TileSet_h2yge")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 
-[node name="leekEnemy" parent="enemyManager" unique_id=610025044 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy2" parent="enemyManager" unique_id=1833594919 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy3" parent="enemyManager" unique_id=319915726 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy4" parent="enemyManager" unique_id=1359035345 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy5" parent="enemyManager" unique_id=2108638008 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy6" parent="enemyManager" unique_id=1562084927 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy7" parent="enemyManager" unique_id=945400335 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy8" parent="enemyManager" unique_id=304489477 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy9" parent="enemyManager" unique_id=1873828733 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy10" parent="enemyManager" unique_id=1486675680 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy11" parent="enemyManager" unique_id=1475971614 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy12" parent="enemyManager" unique_id=1745941058 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy13" parent="enemyManager" unique_id=460904707 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy14" parent="enemyManager" unique_id=1114882479 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy15" parent="enemyManager" unique_id=558382103 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy16" parent="enemyManager" unique_id=174743070 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy17" parent="enemyManager" unique_id=108792406 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy18" parent="enemyManager" unique_id=317885355 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy19" parent="enemyManager" unique_id=1108328371 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy20" parent="enemyManager" unique_id=1929622656 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy21" parent="enemyManager" unique_id=1142688100 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy22" parent="enemyManager" unique_id=1685868532 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy23" parent="enemyManager" unique_id=663148992 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy24" parent="enemyManager" unique_id=1519379660 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy25" parent="enemyManager" unique_id=2140808542 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy26" parent="enemyManager" unique_id=102101282 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy27" parent="enemyManager" unique_id=225089129 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy28" parent="enemyManager" unique_id=516105724 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy29" parent="enemyManager" unique_id=1986631445 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy30" parent="enemyManager" unique_id=301906424 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy31" parent="enemyManager" unique_id=69031938 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy32" parent="enemyManager" unique_id=1432452943 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy33" parent="enemyManager" unique_id=1931882662 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy34" parent="enemyManager" unique_id=322453518 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy35" parent="enemyManager" unique_id=1891353226 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy36" parent="enemyManager" unique_id=1486706952 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy37" parent="enemyManager" unique_id=1702527143 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy38" parent="enemyManager" unique_id=69185003 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy39" parent="enemyManager" unique_id=1391186618 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy40" parent="enemyManager" unique_id=990593559 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy41" parent="enemyManager" unique_id=1068186500 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy42" parent="enemyManager" unique_id=11809701 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy43" parent="enemyManager" unique_id=1223214553 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy44" parent="enemyManager" unique_id=486426566 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy45" parent="enemyManager" unique_id=919201952 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy46" parent="enemyManager" unique_id=1671490732 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy47" parent="enemyManager" unique_id=1055713843 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy48" parent="enemyManager" unique_id=36006336 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy49" parent="enemyManager" unique_id=1727499316 instance=ExtResource("6_7mycd")]
-
-[node name="leekEnemy50" parent="enemyManager" unique_id=1805458639 instance=ExtResource("6_7mycd")]
+[node name="CarrotEnemy" parent="enemyManager" unique_id=1922632480 instance=ExtResource("8_4c57u")]
+position = Vector2(511, -217)
 
 [node name="CAULDRON" type="Node2D" parent="." unique_id=1111400856]
 z_index = -1
 position = Vector2(0, -12)
 script = ExtResource("8_kek77")
-unlocked_food = Array[String](["Leek"])
+unlocked_food = Array[String](["Leek", "Carrot"])
 
 [node name="HEALING" type="Area2D" parent="CAULDRON" unique_id=2056443926 groups=["healbox"]]
 collision_layer = 2

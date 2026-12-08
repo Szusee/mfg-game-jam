@@ -5,8 +5,8 @@ extends CharacterBody2D
 
 @export var ACTIVATION_DISTANCE = 100
 
-@export var JUMP_FORCE_MIN = 200
-@export var JUMP_FORCE_MAX = 400
+@export var JUMP_FORCE_MIN = 500
+@export var JUMP_FORCE_MAX = 700
 
 @export var CHARGE_TIME = 1.0
 
@@ -21,11 +21,14 @@ var state = State.WALKING
 var charge_time: float = 0
 var cooldown: float = 0
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var hurtbox: Area2D = $hurtbox
+
 func _physics_process(delta: float) -> void:
 	match state:
 		State.WALKING:
 			velocity.x = sign(position.x - %player.position.x) * MOVE_SPEED
-			velocity.y = 0 if is_on_floor() else velocity.y + GRAVITY 
+			velocity.y = 0.0 if is_on_floor() else velocity.y + GRAVITY 
 			
 			if cooldown < 0:
 				if abs(position.x - %player.position.x) > ACTIVATION_DISTANCE:
@@ -44,11 +47,16 @@ func _physics_process(delta: float) -> void:
 			else:
 				state = State.SHOOTING
 				velocity = (%player.position - position).normalized() * LAUNCH_FORCE
+				print(rotation_degrees)
+				hurtbox.add_to_group("hurtbox")
 		State.SHOOTING:
 			if is_on_ceiling() or is_on_wall() or is_on_floor():
 				state = State.WALKING
 				cooldown = COOLDOWN
+				hurtbox.remove_from_group("hurtbox")
 	
 	cooldown -= delta
-			
+	
+	animated_sprite_2d.flip_h = false if(sign(velocity.x) < -1) else true
+	
 	move_and_slide()

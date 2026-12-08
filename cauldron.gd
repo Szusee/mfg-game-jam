@@ -52,7 +52,7 @@ func handle_collection() -> void:
 	for recipe in recipes:
 		var completeRecipe = true
 		for ingredient in recipe.keys():
-			if in_cauldron[ingredient] < recipe[ingredient]:
+			if in_cauldron.get(ingredient, 0) < recipe[ingredient]:
 				completeRecipe = false
 		if completeRecipe:
 			for ingredient in recipe.keys():
