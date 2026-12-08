@@ -3,8 +3,6 @@ extends CharacterBody2D
 @export var MOVE_SPEED = 20
 @export var GRAVITY = 100
 
-@export var ACTIVATION_DISTANCE = 100
-
 @export var JUMP_FORCE_MIN = 500
 @export var JUMP_FORCE_MAX = 700
 
@@ -50,19 +48,23 @@ func _physics_process(delta: float) -> void:
 				if rotation > 0:
 					rotation = max(rotation - PI * 0.1, 0)
 			
-			velocity.x = sign(position.x - player.position.x) * MOVE_SPEED
-			velocity.y = 0.0 if is_on_floor() else velocity.y + GRAVITY 
-			
+			if is_on_floor():
+				var dir = 1 if abs(position.x - player.position.x) < 222 else -1 
+				velocity.x = sign(position.x - player.position.x) * MOVE_SPEED * dir
+				velocity.y = 0.0
+			else:
+				velocity.x = 0.0
+				velocity.y += GRAVITY 
+				
 			animated_sprite_2d.flip_h = sign(velocity.x) == -1
 			
-			if cooldown < 0:
-				if abs(position.x - player.position.x) > ACTIVATION_DISTANCE:
-					animated_sprite_2d.play("jump", 1 / JUMP_CHARGE_TIME)
-					animated_sprite_2d.flip_h = false
-					state = State.JUMPSTART
-					jump_charge_time = JUMP_CHARGE_TIME
-					velocity.x = 0
-					velocity.y = 0
+			if cooldown < 0 or abs(abs(position.x - player.position.x) - 222) < 5:
+				animated_sprite_2d.play("jump", 1 / JUMP_CHARGE_TIME)
+				animated_sprite_2d.flip_h = false
+				state = State.JUMPSTART
+				jump_charge_time = JUMP_CHARGE_TIME
+				velocity.x = 0
+				velocity.y = 0
 		State.JUMPSTART:
 			if jump_charge_time > 0:
 				jump_charge_time -= delta
@@ -89,6 +91,7 @@ func _physics_process(delta: float) -> void:
 				animated_sprite_2d.play("airborne")
 				velocity = (player.position - position).normalized() * LAUNCH_FORCE
 				hurtbox.add_to_group("hurtbox")
+				hurtbox.add_to_group("carrotlaunch")
 		State.SHOOTING:
 			air_time -= delta
 			if is_on_ceiling() or is_on_wall() or is_on_floor() or air_time < 0:
@@ -96,6 +99,7 @@ func _physics_process(delta: float) -> void:
 				state = State.WALKING
 				cooldown = COOLDOWN
 				hurtbox.remove_from_group("hurtbox")
+				hurtbox.remove_from_group("carrotlaunch")
 				landingParticles.emitting = true
 	
 	cooldown -= delta

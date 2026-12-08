@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	# sometimes remove a random enemy (if stuck or far away or sth idk)
 	for node in get_children():
 		# not in view
-		if abs(node.position.x - %player.position.x) > 150:
+		if abs(node.position.x - %player.position.x) > 200:
 			if randf() <= 0.001:
 				remove_child(node)
 				break
