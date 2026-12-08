@@ -166,6 +166,7 @@ script = ExtResource("1_1dw7f")
 MOVE_SPEED = 250
 JUMP_CHARGE_TIME = 0.5
 CHARGE_TIME = 0.5
+MAX_AIR_TIME = 1.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=574378650]
 shape = SubResource("CapsuleShape2D_1dw7f")

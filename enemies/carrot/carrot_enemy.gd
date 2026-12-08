@@ -13,6 +13,8 @@ extends CharacterBody2D
 
 @export var COOLDOWN = 1.0
 
+@export var MAX_AIR_TIME = 2.5
+
 @export var LAUNCH_FORCE = 500
 
 enum State { WALKING, JUMPSTART, JUMPING, CHARGING, SHOOTING }
@@ -22,6 +24,7 @@ var state = State.WALKING
 var charge_time: float = 0
 var jump_charge_time: float = 0
 var cooldown: float = 0
+var air_time: float = 0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hurtbox: Area2D = $hurtbox
@@ -30,6 +33,16 @@ var cooldown: float = 0
 func _physics_process(delta: float) -> void:
 	match state:
 		State.WALKING:
+			if rotation != 0:
+				while rotation < -2 * PI:
+					rotation += 2 * PI
+				while rotation > 2 * PI:
+					rotation -= 2 * PI
+				if rotation < 0:
+					rotation = min(rotation + PI * 0.1, 0)
+				if rotation > 0:
+					rotation = max(rotation - PI * 0.1, 0)
+			
 			velocity.x = sign(position.x - %player.position.x) * MOVE_SPEED
 			velocity.y = 0.0 if is_on_floor() else velocity.y + GRAVITY 
 			
@@ -65,20 +78,24 @@ func _physics_process(delta: float) -> void:
 				charge_time -= delta
 			else:
 				state = State.SHOOTING
+				air_time = MAX_AIR_TIME
 				animated_sprite_2d.play("airborne")
 				velocity = (%player.position - position).normalized() * LAUNCH_FORCE
 				hurtbox.add_to_group("hurtbox")
 		State.SHOOTING:
-			if is_on_ceiling() or is_on_wall() or is_on_floor():
+			air_time -= delta
+			if is_on_ceiling() or is_on_wall() or is_on_floor() or air_time < 0:
 				animated_sprite_2d.play("walk")
 				state = State.WALKING
 				cooldown = COOLDOWN
 				hurtbox.remove_from_group("hurtbox")
-				rotation = 0
 	
 	cooldown -= delta
 	move_and_slide()
 	handle_damage()
+	
+	if position.y > 3000:
+		get_parent().remove_child(self)
 	
 func handle_damage() -> void:
 	var overlap = hitbox.get_overlapping_areas()
