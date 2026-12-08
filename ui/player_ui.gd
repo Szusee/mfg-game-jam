@@ -5,6 +5,8 @@ extends Control
 @export var HP: int = 3
 @export var LEEKS: int = 0
 @export var TIMER: float = 0
+@export var RECIPES: Array[Dictionary] = []
+@export var COLLECTED: Dictionary[String, int] = {}
 
 @onready var dash_status: ProgressBar = $MarginContainer/VBoxContainer/MarginContainer/ProgressBar
 @onready var speed: Label = $MarginContainer/VBoxContainer/speed
@@ -14,7 +16,7 @@ extends Control
 @onready var leek_label: Label = $MarginContainer/VBoxContainer/HBoxContainer/leekLabel
 @onready var timer_label: Label = $CenterContainer/timer_label
 @onready var audio_stream_player: AudioStreamPlayer = $CenterContainer/timer_label/AudioStreamPlayer
-
+@onready var recipes_container: HBoxContainer = $MarginContainer/VBoxContainer/recipesContainer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -77,3 +79,16 @@ func _process(_delta: float) -> void:
 	var timer_color = white.lerp(red, percent)
 	
 	timer_label.add_theme_color_override("font_color", timer_color)
+	
+	var idx: int = 0
+	for c in recipes_container.get_children():
+		c.ingredient_names.clear()
+		c.ingredient_targets.clear()
+		c.ingredient_counts.clear()
+		for k in RECIPES[idx].keys():
+			c.ingredient_names.append(k)
+			c.ingredient_targets.append(RECIPES[idx][k])
+		for k in COLLECTED.keys():
+			if k in c.ingredient_names:
+				c.ingredient_counts[k] = COLLECTED[k]
+		idx+=1

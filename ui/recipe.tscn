@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://boe1wa365pr3m"]
+
+[ext_resource type="Script" uid="uid://dtnvd8ty7s06d" path="res://ui/recipe.gd" id="1_h2ud4"]
+
+[node name="recipe" type="Control" unique_id=1419093984]
+custom_minimum_size = Vector2(128, 96)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_h2ud4")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=289615049]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=756718440]
+layout_mode = 2
+
+[node name="ingredient0" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1108541554]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/ingredient0" unique_id=674158905]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/ingredient0" unique_id=2042498912]
+layout_mode = 2
+text = "Ingredient"
+
+[node name="ingredient1" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=169804673]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/ingredient1" unique_id=849771657]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/ingredient1" unique_id=649937494]
+layout_mode = 2
+text = "Ingredient"
+
+[node name="ingredient2" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=2047401621]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/VBoxContainer/ingredient2" unique_id=1359703396]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/ingredient2" unique_id=1184591770]
+layout_mode = 2
+text = "Ingredient"

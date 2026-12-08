@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bocmecfmh4pis" path="res://ui/player_ui.gd" id="1_cfom6"]
 [ext_resource type="Texture2D" uid="uid://duef2tuoni60k" path="res://assets/heart_full.png" id="2_ehg4m"]
+[ext_resource type="PackedScene" uid="uid://boe1wa365pr3m" path="res://ui/recipe.tscn" id="2_lp0io"]
 [ext_resource type="Texture2D" uid="uid://d2d0orv8ncmn6" path="res://assets/heart_empty.png" id="3_iwa1g"]
 [ext_resource type="AudioStream" uid="uid://dbsut5b32p06x" path="res://assets/alarm.wav" id="4_iwa1g"]
 
@@ -27,6 +28,18 @@ theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1217904969]
+layout_mode = 2
+
+[node name="recipesContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=621907613]
+layout_mode = 2
+
+[node name="recipe" parent="MarginContainer/VBoxContainer/recipesContainer" unique_id=1419093984 instance=ExtResource("2_lp0io")]
+layout_mode = 2
+
+[node name="recipe2" parent="MarginContainer/VBoxContainer/recipesContainer" unique_id=1393020812 instance=ExtResource("2_lp0io")]
+layout_mode = 2
+
+[node name="recipe3" parent="MarginContainer/VBoxContainer/recipesContainer" unique_id=1668638292 instance=ExtResource("2_lp0io")]
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1948721591]

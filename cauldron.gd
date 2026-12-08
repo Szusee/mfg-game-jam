@@ -61,6 +61,8 @@ func handle_collection() -> void:
 			generate_recipe()
 			%player.COOKING_TIMER += 15
 			break
+	%playerUI.RECIPES = recipes
+	%playerUI.COLLECTED = in_cauldron
 
 func _physics_process(_delta: float) -> void:
 	var areas = collection.get_overlapping_areas()
