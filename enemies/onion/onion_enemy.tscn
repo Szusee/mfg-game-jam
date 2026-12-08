@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://n7vige8aj8v2"]
+
+[ext_resource type="Texture2D" uid="uid://bx7wx5js385rc" path="res://enemies/onion/onion_explode.png" id="1_bdvmo"]
+[ext_resource type="Texture2D" uid="uid://c8di45ps7x4cv" path="res://enemies/onion/onion.png" id="2_an5hc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m50bw"]
+atlas = ExtResource("1_bdvmo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwskb"]
+atlas = ExtResource("1_bdvmo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbi6r"]
+atlas = ExtResource("1_bdvmo")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pofey"]
+atlas = ExtResource("1_bdvmo")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52m3m"]
+atlas = ExtResource("1_bdvmo")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0di7y"]
+atlas = ExtResource("1_bdvmo")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qlan"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cync4"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug6t8"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfovt"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n23b5"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfy24"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhnv6"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kuss5"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78sn6"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_owm48"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8heex"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8myk"]
+atlas = ExtResource("2_an5hc")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rltkt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m50bw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwskb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbi6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pofey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52m3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0di7y")
+}],
+"loop": false,
+"name": &"explode",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qlan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cync4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ug6t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfovt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n23b5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfy24")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhnv6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kuss5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78sn6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_owm48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8heex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b8myk")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iurp3"]
+radius = 13.0
+
+[node name="onionEnemy" type="CharacterBody2D" unique_id=1832772439]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=777371147]
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_rltkt")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.17636043
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627335878]
+shape = SubResource("CircleShape2D_iurp3")
