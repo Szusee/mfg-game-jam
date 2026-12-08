@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cw7riwxg20hio" path="res://enemies/leek/leek_enemy.gd" id="1_1dw7f"]
 [ext_resource type="Texture2D" uid="uid://ceflhp3ti6jpy" path="res://enemies/leek/leek.png" id="2_2j4of"]
+[ext_resource type="PackedScene" uid="uid://ckihnng4iu07" path="res://enemies/leek/leek_dead.tscn" id="2_l86a5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mnxu1"]
 radius = 4.0
@@ -83,6 +84,7 @@ height = 32.0
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_1dw7f")
+DEATH_FX = ExtResource("2_l86a5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038254381]
 shape = SubResource("CapsuleShape2D_mnxu1")

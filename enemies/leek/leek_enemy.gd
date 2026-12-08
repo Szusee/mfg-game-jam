@@ -5,12 +5,13 @@ var MAX_SPEED: float = 250
 var JUMP_POWER: float = 750
 var ATTACK_COOLDOWN: float = 1
 
+@export var DEATH_FX: PackedScene
+
 var player: CharacterBody2D
 @onready var center: RayCast2D = $center
 @onready var hurtbox: Area2D = $hurtbox
 @onready var hitbox: Area2D = $hitbox
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -55,6 +56,13 @@ func _physics_process(delta: float) -> void:
 	if position.y > 10000:
 		get_parent().remove_child(self)
 
+func spawn_death_fx() -> void:
+	var inst = DEATH_FX.instantiate()
+	inst.global_position = global_position
+	inst.global_rotation = global_rotation
+	get_parent().add_child(inst)
+	inst.init(player.position)
+
 func handle_damage() -> void:
 	var overlap = hitbox.get_overlapping_areas()
 	if overlap.size() > 0:
@@ -62,4 +70,5 @@ func handle_damage() -> void:
 			if area.is_in_group("player_hurtbox"):
 				player.LEEKS += 1
 				player.trigger_post_kill(position)
+				spawn_death_fx()
 				get_parent().remove_child(self)

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ckihnng4iu07"]
+
+[ext_resource type="Script" uid="uid://br5sfmvw8qbfr" path="res://effects/death_fx.gd" id="1_0213e"]
+[ext_resource type="PhysicsMaterial" uid="uid://bsxqqqp1ues41" path="res://effects/death_fx_physmat.tres" id="1_xfen3"]
+[ext_resource type="Texture2D" uid="uid://cf4pmrqfftrrf" path="res://enemies/leek/leekdead.png" id="2_xfen3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_35opy"]
+radius = 4.0
+height = 28.0
+
+[node name="leek_dead" type="RigidBody2D" unique_id=1865243673]
+collision_layer = 2048
+collision_mask = 2063
+physics_material_override = ExtResource("1_xfen3")
+script = ExtResource("1_0213e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1472332319]
+shape = SubResource("CapsuleShape2D_35opy")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1596448951]
+texture = ExtResource("2_xfen3")

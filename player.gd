@@ -236,7 +236,7 @@ func handle_hitbox(delta: float) -> void:
 	var overlapping_areas = hitbox.get_overlapping_areas()
 	for area in overlapping_areas:
 		if area.is_in_group("hurtbox"):
-			HP -= 1
+			#HP -= 1
 			invincibilityTime = INVINCIBILITY
 			break
 		if area.is_in_group("healbox"):

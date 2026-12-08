@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bcbgwnmae1wkm" path="res://enemies/carrot/carrot_enemy.gd" id="1_1dw7f"]
 [ext_resource type="Texture2D" uid="uid://me1i02qu1643" path="res://enemies/carrot/carrot.png" id="1_5vhcb"]
+[ext_resource type="PackedScene" uid="uid://da5k6qxan4lac" path="res://enemies/carrot/carrot_dead.tscn" id="2_0n3ti"]
 [ext_resource type="Texture2D" uid="uid://dvk25b61fkfa4" path="res://enemies/carrot/carrotjump.png" id="2_2j4of"]
 [ext_resource type="Texture2D" uid="uid://djqs7sqjna0pd" path="res://enemies/carrot/carrotcharge.png" id="3_mnxu1"]
 [ext_resource type="Texture2D" uid="uid://dvpydpcuxeivg" path="res://assets/airparticle.png" id="5_lyqrm"]
@@ -174,6 +175,7 @@ JUMP_CHARGE_TIME = 0.5
 CHARGE_TIME = 0.5
 MAX_AIR_TIME = 1.5
 LAUNCH_FORCE = 300
+DEATH_FX = ExtResource("2_0n3ti")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=574378650]
 shape = SubResource("CapsuleShape2D_1dw7f")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://da5k6qxan4lac"]
+
+[ext_resource type="Texture2D" uid="uid://cciiyrnvjwdcu" path="res://enemies/carrot/carrot_dead.png" id="1_8fu1k"]
+[ext_resource type="Script" uid="uid://br5sfmvw8qbfr" path="res://effects/death_fx.gd" id="1_8vvs6"]
+[ext_resource type="PhysicsMaterial" uid="uid://bsxqqqp1ues41" path="res://effects/death_fx_physmat.tres" id="1_osbkx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8vvs6"]
+radius = 4.0
+height = 28.0
+
+[node name="carrot_dead" type="RigidBody2D" unique_id=1279197991]
+collision_layer = 2048
+collision_mask = 2063
+physics_material_override = ExtResource("1_osbkx")
+script = ExtResource("1_8vvs6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2102496544]
+shape = SubResource("CapsuleShape2D_8vvs6")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1242888152]
+texture = ExtResource("1_8fu1k")
