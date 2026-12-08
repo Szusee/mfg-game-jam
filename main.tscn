@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://c0q10ywq5rqrd" path="res://enemy_manager.gd" id="4_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://caw1i6jgpi4b4" path="res://ui/pause_menu.tscn" id="5_272bh"]
 [ext_resource type="Texture2D" uid="uid://c5lghhcvhft1h" path="res://assets/atkslash.png" id="5_efxa6"]
+[ext_resource type="Script" uid="uid://b7l4a1d6mrch7" path="res://player_camera.gd" id="5_yaehf"]
 [ext_resource type="Texture2D" uid="uid://ca3qcu2b13ge0" path="res://assets/lineparticle.png" id="6_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bfignf50jt6ic" path="res://enemies/carrot/carrot_enemy.tscn" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
@@ -236,12 +237,16 @@ COOKING_TIMER = 90.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=2001476360]
 shape = SubResource("CircleShape2D_0xm2m")
 
-[node name="Camera2D" type="Camera2D" parent="player" unique_id=2026543322]
+[node name="camParent" type="Node2D" parent="player" unique_id=859233229]
+script = ExtResource("5_yaehf")
+
+[node name="Camera2D" type="Camera2D" parent="player/camParent" unique_id=2026543322]
 zoom = Vector2(3, 3)
 process_callback = 0
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+drag_vertical_offset = -0.05
 drag_left_margin = 0.1
 drag_right_margin = 0.1
 
