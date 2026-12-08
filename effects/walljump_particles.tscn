@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://bpmaspvxn46xi" path="res://assets/dust.png" id="1_6pw1h"]
 [ext_resource type="Script" uid="uid://bhagoyrmu7xpv" path="res://effects/walljump_particles.gd" id="2_fepox"]
 
+[sub_resource type="Gradient" id="Gradient_fepox"]
+offsets = PackedFloat32Array(0, 0.70289856, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
 [sub_resource type="Curve" id="Curve_fepox"]
 _limits = [-1.0, 1.0, 0.0, 1.0]
 _data = [Vector2(0, -0.07865167), 0.0, 0.0, 0, 0, Vector2(1, 0.07865167), 0.0, 0.0, 0, 0]
@@ -10,7 +14,7 @@ point_count = 2
 
 [node name="walljumpParticles" type="CPUParticles2D" unique_id=205600800]
 rotation = -3.1415927
-amount = 256
+amount = 48
 texture = ExtResource("1_6pw1h")
 explosiveness = 1.0
 emission_shape = 3
@@ -22,6 +26,7 @@ angular_velocity_min = -85.54
 angular_velocity_max = 57.03
 angle_min = -720.0
 angle_max = 720.0
+color_ramp = SubResource("Gradient_fepox")
 hue_variation_min = -0.25
 hue_variation_max = 0.25
 hue_variation_curve = SubResource("Curve_fepox")
