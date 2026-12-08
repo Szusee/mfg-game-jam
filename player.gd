@@ -228,3 +228,7 @@ func handle_attack(delta: float) -> void:
 		else:
 			hurtbox.position.x = 10
 		hurtbox.add_to_group("player_hurtbox")
+
+
+func _on_bounce_body_entered(body: Node2D) -> void:
+	velocity.y = -650
