@@ -263,10 +263,11 @@ func handle_attack(delta: float) -> void:
 		
 		if left or right:
 			attack_cooldown = ATTACK_COOLDOWN + ATTACK_ACTIVE
-			hurtbox.position.x = attackDir * 20
+			hurtbox.position.x = attackDir * 15
 			hurtbox.add_to_group("player_hurtbox")
 
 func trigger_post_kill(position: Vector2) -> void:
+	canDash = true
 	if not is_on_floor():
 		velocity.y = min(-POST_KILL_VLAUNCH, velocity.y)
 
