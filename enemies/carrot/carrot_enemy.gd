@@ -28,7 +28,7 @@ var air_time: float = 0
 @onready var particles = $particles
 @onready var landingParticles = $landingParticles
 
-func _physics_process(delta: float) -> void:
+func enemy_update(delta: float) -> void:
 	particles.emitting = state == State.SHOOTING
 	
 	match state:

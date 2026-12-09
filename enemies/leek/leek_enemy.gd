@@ -11,7 +11,7 @@ extends Enemy
 var target_pos: Vector2 = Vector2.ZERO
 var attack_timer: float = ATTACK_COOLDOWN
 
-func _physics_process(delta: float) -> void:
+func enemy_update(delta: float) -> void:
 	attack_timer -= delta
 	center.target_position = player.position - self.global_position
 	center.force_raycast_update()

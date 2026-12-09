@@ -22,11 +22,15 @@ func spawn_new_enemy() -> void:
 		x = randf_range(X_MIN, X_MAX)
 		
 		# reroll positions "in view"
-		if abs(%player.position.x - x) < 150:
+		if abs(%player.position.x - x) < 300:
+			continue
+			
+		# reroll positions next to cauldron
+		if abs(x) < 300:
 			continue
 		
-		# chance to reroll positions (higher if closer to center)
-		if randf() < (1 - (x / max(abs(X_MIN), abs(X_MAX)))) * 0.5:
+		# chance to reroll positions if quite close to cauldron
+		if abs(x) < 500 and randf() < 0.5:
 			continue
 			
 		break
@@ -38,10 +42,14 @@ func _physics_process(delta: float) -> void:
 	if get_child_count() < TARGET_ENEMY_COUNT:
 		spawn_new_enemy()
 	
-	# sometimes remove a random enemy (if stuck or far away or sth idk)
 	for node in get_children():
 		# not in view
-		if abs(node.position.x - %player.position.x) > 200:
-			if randf() <= 0.001:
-				remove_child(node)
-				break
+		if node is Enemy:
+			if node.stupidmode:
+				if randf() <= 0.001:
+					remove_child(node)
+					break
+			else:
+				if abs(%player.position.x - node.position.x) > 500:
+					remove_child(node)
+					break
