@@ -80,6 +80,8 @@ func enemy_update(delta: float) -> void:
 			rotation = lerp_angle(targetrot - PI / 2, 0.0, 0.0 if t == 0.0 else pow(2, 10 * t - 10))
 			if charge_time > 0:
 				charge_time -= delta
+				var c = 1 / (t * 0.5)
+				animated_sprite_2d.modulate = Color(c, c, c, 1)
 			else:
 				state = State.SHOOTING
 				air_time = MAX_AIR_TIME
@@ -89,6 +91,8 @@ func enemy_update(delta: float) -> void:
 				hurtbox.add_to_group("carrotlaunch")
 		State.SHOOTING:
 			air_time -= delta
+			var c = 9999.0 if Time.get_ticks_msec() % 66 > 33 else 1.0
+			animated_sprite_2d.modulate = Color(c, c, c, 1)
 			if is_on_ceiling() or is_on_wall() or is_on_floor() or air_time < 0:
 				animated_sprite_2d.play("walk")
 				state = State.WALKING
@@ -96,13 +100,11 @@ func enemy_update(delta: float) -> void:
 				hurtbox.remove_from_group("hurtbox")
 				hurtbox.remove_from_group("carrotlaunch")
 				landingParticles.emitting = true
+				animated_sprite_2d.modulate = Color.WHITE
 	
 	cooldown -= delta
 	move_and_slide()
 	handle_damage()
-	
-	if position.y > 3000:
-		get_parent().remove_child(self)
 	
 func on_death(death_fx: Node2D) -> void:
 	particles.emitting = true

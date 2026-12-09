@@ -12,12 +12,15 @@ var stupidmode: bool = true
 
 func _physics_process(delta: float) -> void:
 	if stupidmode:
-		move_and_collide(Vector2(0, 200))
 		velocity = Vector2.ZERO
 		if abs(player.position.x - position.x) < STUPIDMODE_DISTANCE:
+			move_and_collide(Vector2(0, 9999))
 			stupidmode = false
 	else:
 		enemy_update(delta)
+		
+	if position.y > 3000:
+		get_parent().remove_child(self)
 	
 func enemy_update(delta: float) -> void:
 	pass

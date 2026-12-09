@@ -29,19 +29,28 @@ func get_image(ingredient: String):
 func _process(_delta: float) -> void:
 	if ingredient_names.size() > 0:
 		texture_rect0.texture = get_image(ingredient_names[0])
-		label0.text = str(ingredient_counts.get(ingredient_names[0], 0)) + "/" + str(ingredient_targets[0])
+		var a = ingredient_counts.get(ingredient_names[0], 0)
+		var b = ingredient_targets[0]
+		label0.text = str(a) + "/" + str(b)
+		label0.modulate = Color.GREEN if a >= b else Color.WHITE
 	else:
 		texture_rect0.texture = null
 		label0.text = ""
 	if ingredient_names.size() > 1:
 		texture_rect1.texture = get_image(ingredient_names[1])
-		label1.text = str(ingredient_counts.get(ingredient_names[1], 0)) + "/" + str(ingredient_targets[1])
+		var a = ingredient_counts.get(ingredient_names[1], 0)
+		var b = ingredient_targets[1]
+		label1.text = str(a) + "/" + str(b)
+		label1.modulate = Color.GREEN if a >= b else Color.WHITE
 	else:
 		texture_rect1.texture = null
 		label1.text = ""
 	if ingredient_names.size() > 2:
 		texture_rect2.texture = get_image(ingredient_names[2])
-		label2.text = str(ingredient_counts.get(ingredient_names[2], 0)) + "/" + str(ingredient_targets[2])
+		var a = ingredient_counts.get(ingredient_names[2], 0)
+		var b = ingredient_targets[2]
+		label2.text = str(a) + "/" + str(b)
+		label2.modulate = Color.GREEN if a >= b else Color.WHITE
 	else:
 		texture_rect2.texture = null
 		label2.text = ""

@@ -329,7 +329,7 @@ color_ramp = SubResource("Gradient_ycdy4")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 script = ExtResource("4_ycdy4")
-TARGET_ENEMY_COUNT = 20
+TARGET_ENEMY_COUNT = 40
 X_MIN = -1000.0
 X_MAX = 1500.0
 LEEK_SCENE = ExtResource("10_dg77c")
