@@ -238,6 +238,7 @@ COOKING_TIMER = 90.0
 shape = SubResource("CircleShape2D_0xm2m")
 
 [node name="camParent" type="Node2D" parent="player" unique_id=859233229]
+unique_name_in_owner = true
 script = ExtResource("5_yaehf")
 
 [node name="Camera2D" type="Camera2D" parent="player/camParent" unique_id=2026543322]

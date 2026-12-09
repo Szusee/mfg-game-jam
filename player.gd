@@ -252,6 +252,7 @@ func handle_hitbox(delta: float) -> void:
 	for area in overlapping_areas:
 		if invincibilityTime <= 0.0:
 			if area.is_in_group("hurtbox"):
+				%camParent.Shake(0.2, 5.0)
 				HP -= 1
 				invincibilityTime = INVINCIBILITY
 				if area.is_in_group("carrotlaunch"):
