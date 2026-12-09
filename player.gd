@@ -271,9 +271,13 @@ func handle_attack(delta: float) -> void:
 		
 		if left:
 			attackSlashLeft.visible = true
+			attackSlashLeft.stop()
+			attackSlashLeft.play("default", 1 / ATTACK_ACTIVE)
 			attackDir = -1
 		elif right:
 			attackSlashRight.visible = true
+			attackSlashLeft.stop()
+			attackSlashRight.play("default", 1 / ATTACK_ACTIVE)
 			attackDir = 1
 		
 		if left or right:

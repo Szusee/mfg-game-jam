@@ -186,6 +186,70 @@ height = 55.09
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4c57u"]
 size = Vector2(20, 6)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_d13ii"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(0, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1u8w0"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(40, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0odxb"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(80, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lswn8"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(120, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6jrf"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(160, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuqvo"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(200, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsp4k"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(240, 0, 40, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq58d"]
+atlas = ExtResource("5_efxa6")
+region = Rect2(280, 0, 40, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kq58d"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_d13ii")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_1u8w0")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_0odxb")
+}, {
+"duration": 0.4,
+"texture": SubResource("AtlasTexture_lswn8")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_a6jrf")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_xuqvo")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_qsp4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq58d")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.0
+}]
+
 [sub_resource type="Gradient" id="Gradient_ycdy4"]
 offsets = PackedFloat32Array(0, 0.07971015, 1)
 colors = PackedColorArray(1, 1, 1, 0, 0.72464263, 0.7246426, 0.7246426, 0.30980393, 0.7529412, 0.7529412, 0.7529412, 0)
@@ -297,15 +361,17 @@ collision_mask = 8
 position = Vector2(0, 7)
 shape = SubResource("RectangleShape2D_4c57u")
 
-[node name="attackSlashRight" type="Sprite2D" parent="player" unique_id=939383997]
-visible = false
+[node name="attackSlashRight" type="AnimatedSprite2D" parent="player" unique_id=294058786]
 position = Vector2(20, 0)
-texture = ExtResource("5_efxa6")
+sprite_frames = SubResource("SpriteFrames_kq58d")
+frame = 6
+frame_progress = 1.0
 
-[node name="attackSlashLeft" type="Sprite2D" parent="player" unique_id=713623081]
-visible = false
+[node name="attackSlashLeft" type="AnimatedSprite2D" parent="player" unique_id=171911222]
 position = Vector2(-20, 0)
-texture = ExtResource("5_efxa6")
+sprite_frames = SubResource("SpriteFrames_kq58d")
+frame = 6
+frame_progress = 1.0
 flip_h = true
 
 [node name="jumpParticles" type="CPUParticles2D" parent="player" unique_id=1663726923]

@@ -68,6 +68,7 @@ func enemy_update(delta: float) -> void:
 				state = State.JUMPING
 				velocity.x = 0
 				velocity.y = -randf_range(JUMP_FORCE_MIN, JUMP_FORCE_MAX)
+				collision_mask &= ~2
 		State.JUMPING:
 			velocity.y += GRAVITY
 			if velocity.y > 0:
@@ -101,6 +102,7 @@ func enemy_update(delta: float) -> void:
 				hurtbox.remove_from_group("carrotlaunch")
 				landingParticles.emitting = true
 				animated_sprite_2d.modulate = Color.WHITE
+				collision_mask |= 2
 	
 	cooldown -= delta
 	move_and_slide()

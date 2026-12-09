@@ -156,7 +156,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2j4of"]
 radius = 7.0
-height = 36.0
+height = 20.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mnxu1"]
 radius = 4.0
@@ -168,7 +168,7 @@ point_count = 3
 
 [node name="CarrotEnemy" type="CharacterBody2D" unique_id=397778755]
 collision_layer = 2
-collision_mask = 3
+collision_mask = 19
 script = ExtResource("1_1dw7f")
 MOVE_SPEED = 150
 GRAVITY = 50
@@ -194,6 +194,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1116304198]
+position = Vector2(0, -5.11)
 shape = SubResource("CapsuleShape2D_2j4of")
 
 [node name="hitbox" type="Area2D" parent="." unique_id=917427166]
