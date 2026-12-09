@@ -77,16 +77,15 @@ func _physics_process(delta: float) -> void:
 	%playerUI.TIMER = COOKING_TIMER
 	
 	move_and_slide()
+	var magic: float
+	if COOKING_TIMER <= 0:
+		magic = 8
+	else:
+		magic = 2.0 - (exp(10.0/(-50.0 * COOKING_TIMER)))
 	
 	dashJumpTimer -= delta
 	jumpbuffertime -= delta
-	COOKING_TIMER -= delta
-	if COOKING_TIMER <= 5:
-		COOKING_TIMER += delta/2
-	if COOKING_TIMER <= 1.5:
-		COOKING_TIMER += delta/4
-	if COOKING_TIMER <= 0.5:
-		COOKING_TIMER += delta/8
+	COOKING_TIMER -= delta / magic
 	
 	if COOKING_TIMER <= 0.0 || HP <= 0:
 		COOKING_TIMER = 0.0

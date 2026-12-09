@@ -14,6 +14,7 @@ extends Control
 
 const CARROT_COUNTER = preload("uid://dpvi4e1uxfr6p")
 const LEEK_COUNTER = preload("uid://ca3gjm88j7b1e")
+const ONION_COUNTER = preload("uid://c1vk04t5gpng8")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -24,6 +25,7 @@ func get_image(ingredient: String):
 	match ingredient:
 		"Leek": return LEEK_COUNTER
 		"Carrot": return CARROT_COUNTER
+		"Onion": return ONION_COUNTER
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

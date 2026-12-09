@@ -396,7 +396,7 @@ color_ramp = SubResource("Gradient_ycdy4")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 script = ExtResource("4_ycdy4")
-TARGET_ENEMY_COUNT = 40
+TARGET_ENEMY_COUNT = 75
 X_MIN = -1000.0
 X_MAX = 1500.0
 ENEMY_SCENES = Array[PackedScene]([ExtResource("14_074og"), ExtResource("10_dg77c"), ExtResource("8_4c57u")])
@@ -416,7 +416,7 @@ collision_mask = 0
 shape = SubResource("CircleShape2D_272bh")
 
 [node name="FIELD" type="StaticBody2D" parent="cauldron" unique_id=779257544]
-collision_layer = 2
+collision_layer = 18
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="cauldron/FIELD" unique_id=287222920]
