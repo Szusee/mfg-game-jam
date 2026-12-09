@@ -61,6 +61,9 @@ var attackDir = -1
 # Called when the node enters the scene tree for the first time.a
 func _ready() -> void:
 	pass # Replace with function body.
+
+var comboCounter: int = 0
+var comboTrue: int = 0
 	
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("move_up"):
@@ -97,6 +100,11 @@ func _physics_process(delta: float) -> void:
 		pause_menu.visible = true
 		self.get_tree().paused = true
 	
+	if comboCounter >= 3 && HP < 3:
+		comboCounter -= 3
+		HP += 1
+		splash("HP +1")
+		
 	handle_hitbox(delta)
 	handle_attack(delta)
 
@@ -163,6 +171,8 @@ var onFloorPrev: bool = true
 
 func movement_vert(delta: float) -> void:
 	if is_on_floor():
+		comboCounter = 0
+		comboTrue = 0
 		floortime = JUMP_COYOTE_TIME
 		jumpstate = false
 		if !onFloorPrev:
@@ -279,6 +289,10 @@ func handle_attack(delta: float) -> void:
 func trigger_post_kill(position: Vector2) -> void:
 	canDash = true
 	if not is_on_floor():
+		comboTrue += 1
+		comboCounter += 1
+		if comboTrue > 2:
+			splash("Combo x" + str(comboTrue))
 		velocity.y = min(-POST_KILL_VLAUNCH, velocity.y)
 
 func _on_bounce_body_entered(body: Node2D) -> void:

@@ -45,11 +45,6 @@ func _ready() -> void:
 	print(recipes)
 
 func handle_collection() -> void:
-	if "Leek" in unlocked_food:
-		in_cauldron["Leek"] = in_cauldron.get("Leek", 0) + %player.LEEKS
-		in_cauldron["Carrot"] = in_cauldron.get("Carrot", 0) + %player.CARROTS
-		%player.LEEKS = 0
-		%player.CARROTS = 0
 	
 	for recipe in recipes:
 		var completeRecipe = true
@@ -75,6 +70,11 @@ func _physics_process(_delta: float) -> void:
 	for area in areas:
 		if !area.is_in_group("player_hitbox"):
 			continue
-		
-		# player in collection area
+		# player in collection areaaaa
 		handle_collection()
+	
+	in_cauldron["Leek"] = in_cauldron.get("Leek", 0) + %player.LEEKS
+	in_cauldron["Carrot"] = in_cauldron.get("Carrot", 0) + %player.CARROTS
+	%player.LEEKS = 0
+	%player.CARROTS = 0
+		
