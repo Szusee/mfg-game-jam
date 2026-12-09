@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://disieikg2ypxa" path="res://cauldron.gd" id="8_kek77"]
 [ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="10_dg77c"]
+[ext_resource type="PackedScene" uid="uid://n7vige8aj8v2" path="res://enemies/onion/onion_enemy.tscn" id="14_074og"]
 [ext_resource type="Script" uid="uid://ccbehas3ma6xh" path="res://splash_manager.gd" id="15_vivmo"]
 [ext_resource type="PackedScene" uid="uid://dcbf3k1bsjvy4" path="res://effects/splash.tscn" id="16_2cqfq"]
 
@@ -332,15 +333,14 @@ script = ExtResource("4_ycdy4")
 TARGET_ENEMY_COUNT = 40
 X_MIN = -1000.0
 X_MAX = 1500.0
-LEEK_SCENE = ExtResource("10_dg77c")
-CARROT_SCENE = ExtResource("8_4c57u")
+ENEMY_SCENES = Array[PackedScene]([ExtResource("14_074og"), ExtResource("10_dg77c"), ExtResource("8_4c57u")])
 
 [node name="cauldron" type="Node2D" parent="." unique_id=1111400856]
 unique_name_in_owner = true
 z_index = -1
 position = Vector2(0, -12)
 script = ExtResource("8_kek77")
-unlocked_food = Array[String](["Leek", "Carrot"])
+unlocked_food = Array[String](["Leek", "Carrot", "Onion"])
 
 [node name="HEALING" type="Area2D" parent="cauldron" unique_id=2056443926 groups=["healbox"]]
 collision_layer = 2

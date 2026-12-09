@@ -6,11 +6,10 @@ extends Node2D
 @export var X_MAX: float = 2000
 
 @export_category("Enemies")
-@export var LEEK_SCENE: PackedScene
-@export var CARROT_SCENE: PackedScene
+@export var ENEMY_SCENES: Array[PackedScene]
 
 func get_rand_enemy() -> PackedScene:
-	return CARROT_SCENE if randi_range(0, 1) else LEEK_SCENE
+	return ENEMY_SCENES[randi_range(0, ENEMY_SCENES.size() - 1)]
 
 func spawn_new_enemy() -> void:
 	var enemy = get_rand_enemy().instantiate()

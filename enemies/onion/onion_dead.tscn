@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bk8ccv18axetx"]
+
+[ext_resource type="Script" uid="uid://br5sfmvw8qbfr" path="res://effects/death_fx.gd" id="1_q1pja"]
+[ext_resource type="Texture2D" uid="uid://28ehtfc7krb2" path="res://enemies/onion/onion_dead.png" id="1_td5x5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q1pja"]
+radius = 13.0
+
+[node name="onion_dead" type="RigidBody2D" unique_id=629409660]
+collision_layer = 2048
+collision_mask = 2063
+script = ExtResource("1_q1pja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2133598095]
+shape = SubResource("CircleShape2D_q1pja")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=407464548]
+texture = ExtResource("1_td5x5")

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://n7vige8aj8v2"]
 
+[ext_resource type="Script" uid="uid://clo146ws6gxri" path="res://enemies/onion/onion_enemy.gd" id="1_an5hc"]
 [ext_resource type="Texture2D" uid="uid://bx7wx5js385rc" path="res://enemies/onion/onion_explode.png" id="1_bdvmo"]
 [ext_resource type="Texture2D" uid="uid://c8di45ps7x4cv" path="res://enemies/onion/onion.png" id="2_an5hc"]
+[ext_resource type="PackedScene" uid="uid://bk8ccv18axetx" path="res://enemies/onion/onion_dead.tscn" id="2_iurp3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m50bw"]
 atlas = ExtResource("1_bdvmo")
@@ -22,10 +24,6 @@ region = Rect2(0, 32, 32, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_52m3m"]
 atlas = ExtResource("1_bdvmo")
 region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0di7y"]
-atlas = ExtResource("1_bdvmo")
-region = Rect2(64, 32, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3qlan"]
 atlas = ExtResource("2_an5hc")
@@ -92,9 +90,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_52m3m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0di7y")
 }],
 "loop": false,
 "name": &"explode",
@@ -145,14 +140,37 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_iurp3"]
 radius = 13.0
 
-[node name="onionEnemy" type="CharacterBody2D" unique_id=1832772439]
+[sub_resource type="CircleShape2D" id="CircleShape2D_an5hc"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m50bw"]
+radius = 48.0
+
+[node name="onionEnemy" type="CharacterBody2D" unique_id=1929240509]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_an5hc")
+INGREDIENT_KEY = "Onion"
+DEATH_FX = ExtResource("2_iurp3")
+metadata/_custom_type_script = "uid://dtjnw3g51mh7i"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=777371147]
 position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_rltkt")
-animation = &"walk"
+animation = &"explode"
 autoplay = "walk"
-frame_progress = 0.17636043
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627335878]
 shape = SubResource("CircleShape2D_iurp3")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=178650267]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=373275472]
+shape = SubResource("CircleShape2D_an5hc")
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1575076258]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1931056657]
+shape = SubResource("CircleShape2D_m50bw")
