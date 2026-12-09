@@ -16,6 +16,7 @@ func enemy_update(delta: float) -> void:
 		print("null hurtbox")
 		return
 	if attack_timer <= 0 && sprite.animation != "explode":
+		velocity = Vector2(0,0)
 		sprite.play("explode")
 	elif not sprite.is_playing() && not exploded:
 		sprite.hide()
