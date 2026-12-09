@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 @onready var player_sprite: AnimatedSprite2D = $playerSprite
 @onready var hitbox: Area2D = $hitbox
 @onready var landing_particles: CPUParticles2D = $landingParticles
@@ -46,10 +46,6 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 @export var ATTACK_ACTIVE: float = 0.1
 @export var POST_KILL_VLAUNCH: float = 150
 
-@export_category("Inventory")
-@export var LEEKS: int = 0
-@export var CARROTS: int = 0
-
 @export_category("Cooking")
 @export var COOKING_TIMER: float = 60
 
@@ -78,8 +74,6 @@ func _physics_process(delta: float) -> void:
 	%playerUI.CAN_DASH = canDash
 	%playerUI.SPEED = velocity
 	%playerUI.HP = HP
-	%playerUI.LEEKS = LEEKS
-	%playerUI.CARROTS = CARROTS
 	%playerUI.TIMER = COOKING_TIMER
 	
 	move_and_slide()
@@ -302,3 +296,6 @@ func _on_bounce_body_entered(body: Node2D) -> void:
 	
 func splash(text: String, position: Vector2 = self.position, lifetime: float = 1.0) -> void:
 	%splashManager.splash(text, position, lifetime)
+	
+func pickup_ingredient(key: String, amount: int = 1) -> void:
+	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount

@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends Enemy
 
 @export var MOVE_SPEED = 20
 @export var GRAVITY = 100
@@ -15,8 +15,6 @@ extends CharacterBody2D
 
 @export var LAUNCH_FORCE = 500
 
-@export var DEATH_FX: PackedScene
-
 enum State { WALKING, JUMPSTART, JUMPING, CHARGING, SHOOTING }
 
 var state = State.WALKING
@@ -26,10 +24,7 @@ var jump_charge_time: float = 0
 var cooldown: float = 0
 var air_time: float = 0
 
-var player: CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var hurtbox: Area2D = $hurtbox
-@onready var hitbox: Area2D = $hitbox
 @onready var particles = $particles
 @onready var landingParticles = $landingParticles
 
@@ -80,9 +75,9 @@ func _physics_process(delta: float) -> void:
 				state = State.CHARGING
 				charge_time = CHARGE_TIME
 		State.CHARGING:
-			velocity = Vector2()
-			var targetrot = position.angle_to_point(player.position) - PI / 2
-			rotation = lerp_angle(targetrot, 0.0, charge_time / CHARGE_TIME)
+			var targetrot = position.angle_to_point(player.position)
+			var t = charge_time / CHARGE_TIME
+			rotation = lerp_angle(targetrot - PI / 2, 0.0, 0.0 if t == 0.0 else pow(2, 10 * t - 10))
 			if charge_time > 0:
 				charge_time -= delta
 			else:
@@ -109,22 +104,8 @@ func _physics_process(delta: float) -> void:
 	if position.y > 3000:
 		get_parent().remove_child(self)
 	
-func spawn_death_fx() -> void:
-	var inst = DEATH_FX.instantiate()
-	inst.global_position = global_position
-	inst.global_rotation = global_rotation
-	get_parent().add_child(inst)
-	particles.reparent(inst)
+func on_death(death_fx: Node2D) -> void:
+	particles.emitting = true
+	particles.reparent(death_fx)
 	particles.emitting = false
-	inst.init(player.position)
 	
-func handle_damage() -> void:
-	var overlap = hitbox.get_overlapping_areas()
-	if overlap.size() > 0:
-		for area in overlap:
-			if area.is_in_group("player_hurtbox"):
-				player.CARROTS += 1
-				player.trigger_post_kill(position)
-				player.splash("+1 Carrot", position)
-				spawn_death_fx()
-				get_parent().remove_child(self)

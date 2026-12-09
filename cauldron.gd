@@ -72,9 +72,3 @@ func _physics_process(_delta: float) -> void:
 			continue
 		# player in collection areaaaa
 		handle_collection()
-	
-	in_cauldron["Leek"] = in_cauldron.get("Leek", 0) + %player.LEEKS
-	in_cauldron["Carrot"] = in_cauldron.get("Carrot", 0) + %player.CARROTS
-	%player.LEEKS = 0
-	%player.CARROTS = 0
-		

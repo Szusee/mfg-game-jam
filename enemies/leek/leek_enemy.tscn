@@ -80,11 +80,13 @@ height = 26.0
 radius = 4.0
 height = 32.0
 
-[node name="leekEnemy" type="CharacterBody2D" unique_id=610025044]
+[node name="leekEnemy" type="CharacterBody2D" unique_id=398722439]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_1dw7f")
+INGREDIENT_KEY = "Leek"
 DEATH_FX = ExtResource("2_l86a5")
+metadata/_custom_type_script = "uid://dtjnw3g51mh7i"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2038254381]
 shape = SubResource("CapsuleShape2D_mnxu1")
