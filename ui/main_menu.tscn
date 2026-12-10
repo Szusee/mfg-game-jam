@@ -11,6 +11,14 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t7e0r")
 
+[node name="replaceWithMenuBG" type="TextureRect" parent="." unique_id=226387219]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=292409337]
 layout_mode = 1
 anchors_preset = 15
@@ -48,14 +56,6 @@ text = "Play"
 [node name="quit" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=857991243]
 layout_mode = 2
 text = "Quit"
-
-[node name="replaceWithMenuBG" type="TextureRect" parent="." unique_id=226387219]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [connection signal="button_down" from="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/play" to="." method="_on_play_button_down"]
 [connection signal="button_down" from="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/quit" to="." method="_on_quit_button_down"]
