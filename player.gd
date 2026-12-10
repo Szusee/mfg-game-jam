@@ -298,6 +298,7 @@ func handle_attack(delta: float) -> void:
 			hurtbox.position.x = 0
 			hurtbox.position.y = attackDir * 15
 			hurtbox.rotation_degrees = 90
+			velocity.y -= JUMP_FORCE
 			hurtbox.add_to_group("player_hurtbox")
 
 func trigger_post_kill(position: Vector2) -> void:
