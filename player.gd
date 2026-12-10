@@ -6,6 +6,8 @@ class_name Player extends CharacterBody2D
 @onready var enemy_manager: Node2D = $"../enemyManager"
 @onready var pause_menu: CanvasLayer = $"../LoseScreenLayer"
 @onready var jumpParticles = $jumpParticles
+@onready var bounce_particles: CPUParticles2D = $bounceParticles
+@onready var dust_particles: CPUParticles2D = $dustParticles
 
 const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
@@ -156,6 +158,8 @@ func movement_horiz(delta: float) -> void:
 		if !player_sprite.is_playing() || player_sprite.animation != "walk":
 			player_sprite.play("walk")
 	
+	dust_particles.emitting = is_on_floor() and abs(velocity.x) > 225
+	
 	player_sprite.flip_h = true if sign(velocity.x) < 0 else false;
 
 var jumpstate: bool = true
@@ -248,7 +252,7 @@ func handle_hitbox(delta: float) -> void:
 		if invincibilityTime <= 0.0:
 			if area.is_in_group("hurtbox"):
 				%camParent.Shake(0.2, 5.0)
-				#HP -= 1
+				HP -= 1
 				invincibilityTime = INVINCIBILITY
 				if area.is_in_group("carrotlaunch"):
 					velocity += Vector2.from_angle(area.global_rotation + PI / 2) * 400 + Vector2.UP * 200
@@ -333,6 +337,12 @@ func trigger_post_kill(position: Vector2) -> void:
 		velocity.y = min(-POST_KILL_VLAUNCH, velocity.y)
 
 func _on_bounce_body_entered(body: Node2D) -> void:
+	if floortime > 0.0:
+		bounce_particles.position.x = sign(velocity.x) * 16
+	else:
+		bounce_particles.position.x = 0
+	bounce_particles.emitting = true
+	
 	jumpstate = true
 	velocity.y = -650
 	

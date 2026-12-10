@@ -10,11 +10,11 @@
 [ext_resource type="Script" uid="uid://c0q10ywq5rqrd" path="res://enemy_manager.gd" id="4_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://c5lghhcvhft1h" path="res://assets/atkslash.png" id="5_efxa6"]
 [ext_resource type="Script" uid="uid://b7l4a1d6mrch7" path="res://player_camera.gd" id="5_yaehf"]
-[ext_resource type="Texture2D" uid="uid://ca3qcu2b13ge0" path="res://assets/lineparticle.png" id="6_dg77c"]
 [ext_resource type="PackedScene" uid="uid://bfignf50jt6ic" path="res://enemies/carrot/carrot_enemy.tscn" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://disieikg2ypxa" path="res://cauldron.gd" id="8_kek77"]
 [ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="10_dg77c"]
+[ext_resource type="Texture2D" uid="uid://dvtgubksdxqn2" path="res://assets/walkdust.png" id="11_cegan"]
 [ext_resource type="PackedScene" uid="uid://n7vige8aj8v2" path="res://enemies/onion/onion_enemy.tscn" id="14_074og"]
 [ext_resource type="Script" uid="uid://ccbehas3ma6xh" path="res://splash_manager.gd" id="15_vivmo"]
 [ext_resource type="PackedScene" uid="uid://dcbf3k1bsjvy4" path="res://effects/splash.tscn" id="16_2cqfq"]
@@ -250,9 +250,12 @@ animations = [{
 "speed": 1.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_ycdy4"]
-offsets = PackedFloat32Array(0, 0.07971015, 1)
-colors = PackedColorArray(1, 1, 1, 0, 0.72464263, 0.7246426, 0.7246426, 0.30980393, 0.7529412, 0.7529412, 0.7529412, 0)
+[sub_resource type="Curve" id="Curve_074og"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.71854305, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_cegan"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_272bh"]
 radius = 70.0
@@ -285,6 +288,7 @@ tile_set = SubResource("TileSet_h2yge")
 [node name="player" type="CharacterBody2D" parent="." unique_id=442788759]
 unique_name_in_owner = true
 collision_layer = 4
+floor_max_angle = 0.87266463
 script = ExtResource("2_h2yge")
 ACCELERATION = 20.0
 MAX_SPEED = 250.0
@@ -381,29 +385,63 @@ frame = 6
 frame_progress = 1.0
 flip_h = true
 
-[node name="jumpParticles" type="CPUParticles2D" parent="player" unique_id=1663726923]
-position = Vector2(0, 8)
+[node name="bounceParticles" type="CPUParticles2D" parent="player" unique_id=1159624188]
+position = Vector2(0, 20)
 emitting = false
-amount = 20
-texture = ExtResource("6_dg77c")
-lifetime = 0.27
+amount = 24
+lifetime = 0.5
 one_shot = true
 explosiveness = 1.0
-particle_flag_align_y = true
+lifetime_randomness = 0.29
+emission_shape = 2
+emission_sphere_radius = 8.0
 direction = Vector2(0, -1)
-spread = 60.0
+spread = 0.0
 gravity = Vector2(0, 0)
-initial_velocity_min = 145.56
-initial_velocity_max = 280.95
-damping_min = 1000.0
-damping_max = 1000.0
-scale_amount_min = 1.5
-scale_amount_max = 2.0
-color_ramp = SubResource("Gradient_ycdy4")
+initial_velocity_min = 50.0
+initial_velocity_max = 300.0
+scale_amount_curve = SubResource("Curve_074og")
+color = Color(0, 0.8980392, 1, 1)
+
+[node name="dustParticles" type="CPUParticles2D" parent="player" unique_id=2129105428]
+position = Vector2(0, 8)
+emitting = false
+amount = 48
+texture = ExtResource("11_cegan")
+lifetime = 0.6
+direction = Vector2(0, -1)
+spread = 10.0
+gravity = Vector2(0, 35.2)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.7647059, 0.7647059, 0.7647059, 0.4392157)
+color_ramp = SubResource("Gradient_cegan")
+
+[node name="jumpParticles" type="CPUParticles2D" parent="player" unique_id=1090190220]
+position = Vector2(0, 8)
+emitting = false
+amount = 32
+texture = ExtResource("11_cegan")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 6.0
+direction = Vector2(0, -1)
+spread = 53.4
+gravity = Vector2(0, 35.2)
+initial_velocity_min = 50.0
+initial_velocity_max = 90.0
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.7647059, 0.7647059, 0.7647059, 0.4392157)
+color_ramp = SubResource("Gradient_cegan")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 script = ExtResource("4_ycdy4")
-TARGET_ENEMY_COUNT = 67
+TARGET_ENEMY_COUNT = 20
 X_MIN = -1000.0
 X_MAX = 1500.0
 ENEMY_SCENES = Array[PackedScene]([ExtResource("14_074og"), ExtResource("10_dg77c"), ExtResource("8_4c57u")])
