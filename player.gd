@@ -4,7 +4,7 @@ class_name Player extends CharacterBody2D
 @onready var landing_particles: CPUParticles2D = $landingParticles
 @onready var hurtbox: Area2D = $hurtbox
 @onready var enemy_manager: Node2D = $"../enemyManager"
-@onready var pause_menu: CanvasLayer = $"../PauseMenu"
+@onready var pause_menu: CanvasLayer = $"../LoseScreenLayer"
 @onready var jumpParticles = $jumpParticles
 
 const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
@@ -92,6 +92,7 @@ func _physics_process(delta: float) -> void:
 		COOKING_TIMER = 0.0
 		%playerUI.visible = false
 		pause_menu.visible = true
+		pause_menu.get_child(0).change_soups_text(%cauldron.completed_recipes)
 		self.get_tree().paused = true
 	
 	if comboCounter >= 3 && HP < 3:
@@ -318,4 +319,4 @@ func splash(text: String, position: Vector2 = self.position, lifetime: float = 1
 	%splashManager.splash(text, position, lifetime)
 	
 func pickup_ingredient(key: String, amount: int = 1) -> void:
-	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount
+	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount * 10

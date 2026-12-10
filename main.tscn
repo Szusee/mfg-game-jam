@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://oyrq3xn4x7u1"]
 
 [ext_resource type="Texture2D" uid="uid://cobsp40icjl2r" path="res://assets/tilemap.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dg8t8jcudgj" path="res://ui/lose_screen.tscn" id="2_074og"]
 [ext_resource type="Script" uid="uid://cewj0wt1t8po2" path="res://player.gd" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://pgtpgscx8uhf" path="res://assets/playeridle.png" id="2_lquwl"]
 [ext_resource type="Texture2D" uid="uid://64aa1df10kuk" path="res://assets/playerwalk.png" id="3_4c57u"]
 [ext_resource type="Texture2D" uid="uid://bpmaspvxn46xi" path="res://assets/dust.png" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bgccju4jawk3l" path="res://ui/player_ui.tscn" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://c0q10ywq5rqrd" path="res://enemy_manager.gd" id="4_ycdy4"]
-[ext_resource type="PackedScene" uid="uid://caw1i6jgpi4b4" path="res://ui/pause_menu.tscn" id="5_272bh"]
 [ext_resource type="Texture2D" uid="uid://c5lghhcvhft1h" path="res://assets/atkslash.png" id="5_efxa6"]
 [ext_resource type="Script" uid="uid://b7l4a1d6mrch7" path="res://player_camera.gd" id="5_yaehf"]
 [ext_resource type="Texture2D" uid="uid://ca3qcu2b13ge0" path="res://assets/lineparticle.png" id="6_dg77c"]
@@ -271,11 +271,10 @@ process_mode = 1
 [node name="playerUI" parent="Hud" unique_id=159004268 instance=ExtResource("4_1bvp3")]
 unique_name_in_owner = true
 
-[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1005609161]
-process_mode = 2
+[node name="LoseScreenLayer" type="CanvasLayer" parent="." unique_id=176027084]
 visible = false
 
-[node name="pause_menu" parent="PauseMenu" unique_id=87267434 instance=ExtResource("5_272bh")]
+[node name="LoseScreen" parent="LoseScreenLayer" unique_id=224947248 instance=ExtResource("2_074og")]
 
 [node name="sekai" type="Node2D" parent="." unique_id=1019631478]
 

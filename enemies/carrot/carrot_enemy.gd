@@ -80,6 +80,7 @@ func enemy_update(delta: float) -> void:
 			var t = charge_time / CHARGE_TIME
 			rotation = lerp_angle(targetrot - PI / 2, 0.0, 0.0 if t == 0.0 else pow(2, 10 * t - 10))
 			if charge_time > 0:
+				velocity = Vector2()
 				charge_time -= delta
 				var c = 1 / (t * 0.5)
 				animated_sprite_2d.modulate = Color(c, c, c, 1)

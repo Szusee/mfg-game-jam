@@ -6,6 +6,8 @@ extends Node2D
 
 @onready var collection: Area2D = $collection
 
+var completed_recipes: int = 0
+
 func generate_recipe() -> void:
 	if unlocked_food.size() == 1:
 		recipes.append({unlocked_food[0]: randi_range(1, 15)})
@@ -43,6 +45,8 @@ func _ready() -> void:
 	for i in range(3):
 		generate_recipe()
 	print(recipes)
+	%playerUI.RECIPES = recipes
+	
 
 func handle_collection() -> void:
 	
@@ -52,6 +56,7 @@ func handle_collection() -> void:
 			if in_cauldron.get(ingredient, 0) < recipe[ingredient]:
 				completeRecipe = false
 		if completeRecipe:
+			completed_recipes += 1
 			%splashManager.delay_splash("Completed Recipe!", 0.2)
 			var delay = 0.2
 			for ingredient in recipe.keys():
