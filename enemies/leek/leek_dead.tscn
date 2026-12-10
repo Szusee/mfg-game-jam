@@ -3,10 +3,19 @@
 [ext_resource type="Script" uid="uid://br5sfmvw8qbfr" path="res://effects/death_fx.gd" id="1_0213e"]
 [ext_resource type="PhysicsMaterial" uid="uid://bsxqqqp1ues41" path="res://effects/death_fx_physmat.tres" id="1_xfen3"]
 [ext_resource type="Texture2D" uid="uid://cf4pmrqfftrrf" path="res://enemies/leek/leekdead.png" id="2_xfen3"]
+[ext_resource type="Texture2D" uid="uid://b0h1dt5xwlutd" path="res://assets/deathparticle1.png" id="4_x72ia"]
+[ext_resource type="Script" uid="uid://3heeai2c7uwc" path="res://effects/start_particles.gd" id="5_03w5v"]
+[ext_resource type="Texture2D" uid="uid://d1hfwsa2kjvhi" path="res://assets/deathparticle2.png" id="6_p0lml"]
+[ext_resource type="Texture2D" uid="uid://bwqjkdujc4url" path="res://assets/deathparticle3.png" id="7_bocrg"]
+[ext_resource type="Texture2D" uid="uid://cgwx661jdxcak" path="res://assets/deathparticle4.png" id="8_n563f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_35opy"]
 radius = 4.0
 height = 28.0
+
+[sub_resource type="Gradient" id="Gradient_rwwvb"]
+offsets = PackedFloat32Array(0, 0.7717391, 0.9963768)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="leek_dead" type="RigidBody2D" unique_id=1865243673]
 collision_layer = 2048
@@ -19,3 +28,79 @@ shape = SubResource("CapsuleShape2D_35opy")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=1596448951]
 texture = ExtResource("2_xfen3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=611941696]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("4_x72ia")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.1767, 0.57, 0.18981, 1)
+color_ramp = SubResource("Gradient_rwwvb")
+script = ExtResource("5_03w5v")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=881668317]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("6_p0lml")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.1767, 0.57, 0.18981, 1)
+color_ramp = SubResource("Gradient_rwwvb")
+script = ExtResource("5_03w5v")
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=133703209]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("7_bocrg")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.1767, 0.57, 0.18981, 1)
+color_ramp = SubResource("Gradient_rwwvb")
+script = ExtResource("5_03w5v")
+
+[node name="CPUParticles2D4" type="CPUParticles2D" parent="." unique_id=967764148]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("8_n563f")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.1767, 0.57, 0.18981, 1)
+color_ramp = SubResource("Gradient_rwwvb")
+script = ExtResource("5_03w5v")

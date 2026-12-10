@@ -403,7 +403,7 @@ color_ramp = SubResource("Gradient_ycdy4")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 script = ExtResource("4_ycdy4")
-TARGET_ENEMY_COUNT = 75
+TARGET_ENEMY_COUNT = 67
 X_MIN = -1000.0
 X_MAX = 1500.0
 ENEMY_SCENES = Array[PackedScene]([ExtResource("14_074og"), ExtResource("10_dg77c"), ExtResource("8_4c57u")])

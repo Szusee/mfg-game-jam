@@ -248,7 +248,7 @@ func handle_hitbox(delta: float) -> void:
 		if invincibilityTime <= 0.0:
 			if area.is_in_group("hurtbox"):
 				%camParent.Shake(0.2, 5.0)
-				HP -= 1
+				#HP -= 1
 				invincibilityTime = INVINCIBILITY
 				if area.is_in_group("carrotlaunch"):
 					velocity += Vector2.from_angle(area.global_rotation + PI / 2) * 400 + Vector2.UP * 200
@@ -260,6 +260,10 @@ func handle_hitbox(delta: float) -> void:
 
 var attack_cooldown: float = 0.0
 
+var atkInputLeft: float = -1.0
+var atkInputRight: float = -1.0
+var atkInputDown: float = -1.0
+
 func handle_attack(delta: float) -> void:
 	attack_cooldown -= delta
 	if attack_cooldown < ATTACK_COOLDOWN:
@@ -268,9 +272,26 @@ func handle_attack(delta: float) -> void:
 		attackSlashDown.visible = false
 		hurtbox.remove_from_group("player_hurtbox")
 	if attack_cooldown < 0.0:
-		var left = Input.is_action_just_pressed("attack_left")
-		var right = Input.is_action_just_pressed("attack_right")
-		var down = Input.is_action_just_pressed("attack_down")
+		if Input.is_action_just_pressed("attack_left"):
+			atkInputLeft = 0.1
+		if Input.is_action_just_pressed("attack_right"):
+			atkInputRight = 0.1
+		if Input.is_action_just_pressed("attack_down"):
+			atkInputDown = 0.1
+		
+		var left = atkInputLeft > 0.0 
+		if left:
+			atkInputLeft = -1
+		var right = atkInputRight > 0.0
+		if right:
+			atkInputRight = -1
+		var down = atkInputDown > 0.0
+		if down:
+			atkInputDown = -1
+		
+		atkInputLeft -= delta
+		atkInputRight -= delta
+		atkInputDown -= delta
 		
 		if left:
 			attackSlashLeft.visible = true
@@ -319,4 +340,4 @@ func splash(text: String, position: Vector2 = self.position, lifetime: float = 1
 	%splashManager.splash(text, position, lifetime)
 	
 func pickup_ingredient(key: String, amount: int = 1) -> void:
-	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount * 10
+	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount
