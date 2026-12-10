@@ -51,6 +51,7 @@ const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 
 @onready var attackSlashLeft = $attackSlashLeft
 @onready var attackSlashRight = $attackSlashRight
+@onready var attackSlashDown = $attackSlashDown
 
 var attackDir = -1
 
@@ -263,10 +264,12 @@ func handle_attack(delta: float) -> void:
 	if attack_cooldown < ATTACK_COOLDOWN:
 		attackSlashLeft.visible = false
 		attackSlashRight.visible = false
+		attackSlashDown.visible = false
 		hurtbox.remove_from_group("player_hurtbox")
 	if attack_cooldown < 0.0:
 		var left = Input.is_action_just_pressed("attack_left")
 		var right = Input.is_action_just_pressed("attack_right")
+		var down = Input.is_action_just_pressed("attack_down")
 		
 		if left:
 			attackSlashLeft.visible = true
@@ -278,10 +281,23 @@ func handle_attack(delta: float) -> void:
 			attackSlashLeft.stop()
 			attackSlashRight.play("default", 1 / ATTACK_ACTIVE)
 			attackDir = 1
+		elif down:
+			attackSlashDown.visible = true
+			attackSlashDown.stop()
+			attackSlashDown.play("default", 1 / ATTACK_ACTIVE)
+			attackDir = 1
 		
 		if left or right:
 			attack_cooldown = ATTACK_COOLDOWN + ATTACK_ACTIVE
+			hurtbox.position.y = 0
 			hurtbox.position.x = attackDir * 15
+			hurtbox.rotation_degrees = 0
+			hurtbox.add_to_group("player_hurtbox")
+		elif down:
+			attack_cooldown = ATTACK_COOLDOWN + ATTACK_ACTIVE
+			hurtbox.position.x = 0
+			hurtbox.position.y = attackDir * 15
+			hurtbox.rotation_degrees = 90
 			hurtbox.add_to_group("player_hurtbox")
 
 func trigger_post_kill(position: Vector2) -> void:

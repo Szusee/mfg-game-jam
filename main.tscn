@@ -374,6 +374,14 @@ frame = 6
 frame_progress = 1.0
 flip_h = true
 
+[node name="attackSlashDown" type="AnimatedSprite2D" parent="player" unique_id=361302269]
+position = Vector2(0, 20)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_kq58d")
+frame = 6
+frame_progress = 1.0
+flip_h = true
+
 [node name="jumpParticles" type="CPUParticles2D" parent="player" unique_id=1663726923]
 position = Vector2(0, 8)
 emitting = false
