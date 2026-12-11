@@ -9,7 +9,11 @@ class_name Player extends CharacterBody2D
 @onready var bounce_particles: CPUParticles2D = $bounceParticles
 @onready var dust_particles: CPUParticles2D = $dustParticles
 
+@onready var dust_particles_left: CPUParticles2D = $dustParticlesLeft
+@onready var dust_particles_right: CPUParticles2D = $dustParticlesRight
+
 const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
+const WALLJUMP_PARTICLES2 = preload("res://effects/walljump_particles2.tscn")
 
 @export_category("Horizontal")
 @export var ACCELERATION: float = 10
@@ -210,8 +214,18 @@ var wallDir: float = 0
 func movement_walljumps(delta: float):
 	if is_on_wall_only():
 		wallTime = WALLJUMP_COYOTE_TIME
-		wallDir = get_wall_normal().x
+		wallDir = sign(get_wall_normal().x)
+		if sign(Input.get_axis("move_left", "move_right")) == -wallDir:
+			velocity.y = min(100, velocity.y)
+			if wallDir == -1:
+				dust_particles_left.emitting = false
+				dust_particles_right.emitting = true
+			else:
+				dust_particles_left.emitting = true
+				dust_particles_right.emitting = false
 	else:
+		dust_particles_left.emitting = false
+		dust_particles_right.emitting = false
 		storedWallSpeed = velocity.x
 		storedWallSpeedTime = WALLJUMP_PRESERVE_SPEED_TIME
 	
@@ -228,6 +242,11 @@ func movement_walljumps(delta: float):
 		particles.rotation_degrees = -180 if wallDir == -1 else 0
 		particles.position.y = -4
 		add_child(particles)
+		
+		var inst = WALLJUMP_PARTICLES2.instantiate()
+		inst.position.x = -8 * wallDir
+		inst.scale.x = wallDir
+		add_child(inst)
 		
 		jumpbuffertime = -1
 		storedWallSpeedTime = -1

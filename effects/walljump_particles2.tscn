@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c3lren01trrim"]
+
+[ext_resource type="Texture2D" uid="uid://dvtgubksdxqn2" path="res://assets/walkdust.png" id="1_as77d"]
+[ext_resource type="Script" uid="uid://bhagoyrmu7xpv" path="res://effects/walljump_particles.gd" id="2_kmint"]
+
+[sub_resource type="Gradient" id="Gradient_kmint"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="jumpParticles2" type="CPUParticles2D" unique_id=989225494]
+emitting = false
+amount = 32
+texture = ExtResource("1_as77d")
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 6.0
+direction = Vector2(1, -1)
+spread = 53.4
+gravity = Vector2(0, 35.2)
+initial_velocity_min = 50.0
+initial_velocity_max = 90.0
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.7647059, 0.7647059, 0.7647059, 0.4392157)
+color_ramp = SubResource("Gradient_kmint")
+script = ExtResource("2_kmint")
