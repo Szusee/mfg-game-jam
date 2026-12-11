@@ -471,6 +471,24 @@ angle_max = 720.0
 color = Color(0.7647059, 0.7647059, 0.7647059, 0.4392157)
 color_ramp = SubResource("Gradient_cegan")
 
+[node name="dashParticles" type="CPUParticles2D" parent="player" unique_id=1838063320]
+position = Vector2(0, 1)
+emitting = false
+amount = 256
+texture = ExtResource("11_cegan")
+lifetime = 0.6
+emission_shape = 1
+emission_sphere_radius = 6.0
+direction = Vector2(-1, 0)
+spread = 46.56
+gravity = Vector2(0, 35.2)
+initial_velocity_min = 20.0
+initial_velocity_max = 140.0
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.7647059, 0.7647059, 0.7647059, 0.4392157)
+color_ramp = SubResource("Gradient_cegan")
+
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 unique_name_in_owner = true
 script = ExtResource("4_ycdy4")

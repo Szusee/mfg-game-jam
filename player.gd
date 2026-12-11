@@ -8,11 +8,11 @@ class_name Player extends CharacterBody2D
 @onready var jumpParticles = $jumpParticles
 @onready var bounce_particles: CPUParticles2D = $bounceParticles
 @onready var dust_particles: CPUParticles2D = $dustParticles
+@onready var dash_particles: CPUParticles2D = $dashParticles
 
 @onready var dust_particles_left: CPUParticles2D = $dustParticlesLeft
 @onready var dust_particles_right: CPUParticles2D = $dustParticlesRight
 
-const WALLJUMP_PARTICLES = preload("uid://ckweg6rbe6nsm")
 const WALLJUMP_PARTICLES2 = preload("res://effects/walljump_particles2.tscn")
 
 @export_category("Horizontal")
@@ -119,28 +119,24 @@ func movement_dash() -> void:
 	if(canDash && Input.is_action_just_pressed("move_dash")):
 		dashDir = sign(Input.get_axis("move_left", "move_right"))
 		
-		if is_on_floor():
-			var particles1 = WALLJUMP_PARTICLES.instantiate()
-			particles1.position.y = 4
-			particles1.rotation_degrees = -90
-			add_child(particles1)
-		move_and_collide(Vector2(dashDir, 0) * 50)
-		if is_on_floor():
-			var particles2 = WALLJUMP_PARTICLES.instantiate()
-			particles2.position.y = 4
-			particles2.rotation_degrees = -90
-			add_child(particles2)
-		if sign(velocity.x) != dashDir:
-			velocity.x = -DASH_LOSS * velocity.x
-		else:
-			velocity.x += dashDir * 50
-		canDash = false
-		justDashed = true
-		
-		dashJumpTimer = DASH_JUMP_BUFFER
+		if dashDir != 0:
+			move_and_collide(Vector2(dashDir, 0) * 50)
+			if sign(velocity.x) != dashDir:
+				velocity.x = -DASH_LOSS * velocity.x
+			else:
+				velocity.x += dashDir * 50
+			canDash = false
+			justDashed = true
+			
+			dash_particles.scale.x = dashDir
+			#dash_particles.position.x = 25 * dashDir
+			
+			dashJumpTimer = DASH_JUMP_BUFFER
 	
 	if(is_on_floor() && !justDashed):
 		canDash = true
+		
+	dash_particles.emitting = dashJumpTimer > 0.05
 
 func movement_horiz(delta: float) -> void:
 	var xinput: float = Input.get_axis("move_left", "move_right")
@@ -237,11 +233,6 @@ func movement_walljumps(delta: float):
 		jumpstate = true
 		
 		canDash = true
-		var particles = WALLJUMP_PARTICLES.instantiate()
-		particles.position.x = 8 if wallDir == -1 else -8
-		particles.rotation_degrees = -180 if wallDir == -1 else 0
-		particles.position.y = -4
-		add_child(particles)
 		
 		var inst = WALLJUMP_PARTICLES2.instantiate()
 		inst.position.x = -8 * wallDir
