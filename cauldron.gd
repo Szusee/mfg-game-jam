@@ -19,27 +19,10 @@ func generate_recipe() -> void:
 			unlocked_food[1]: randi_range(min_ingredient_count, max_ingredient_count)
 			})
 	else:
-		var idx1 = randi_range(0, unlocked_food.size() - 1)
-		var idx2 = randi_range(0, unlocked_food.size() - 1)
-		var idx3 = randi_range(0, unlocked_food.size() - 1)
-		var limit: int = 0
-		while idx2 == idx1 && limit < 100:
-			idx2 = randi_range(0, unlocked_food.size() - 1)
-			limit += 1
-		if limit > 100:
-			idx2 = (idx1 + 1) % unlocked_food.size()
-		limit = 0
-		while (idx3 == idx1 || idx3 == idx2) && limit < 100:
-			idx3 = randi_range(0, unlocked_food.size() - 1)
-			limit += 1
-		if limit > 100:
-			idx3 = (idx1 + 2) % unlocked_food.size()
-			if idx2 == idx3:
-				idx2 = (idx1 + 1) % unlocked_food.size()
 		recipes.append({
-			unlocked_food[idx1]: randi_range(min_ingredient_count, max_ingredient_count),
-			unlocked_food[idx2]: randi_range(min_ingredient_count, max_ingredient_count),
-			unlocked_food[idx3]: randi_range(min_ingredient_count, max_ingredient_count)
+			unlocked_food[0]: randi_range(min_ingredient_count, max_ingredient_count),
+			unlocked_food[1]: randi_range(min_ingredient_count, max_ingredient_count),
+			unlocked_food[2]: randi_range(min_ingredient_count, max_ingredient_count)
 			})
 
 # Called when the node enters the scene tree for the first time.
