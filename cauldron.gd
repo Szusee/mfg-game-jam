@@ -32,6 +32,7 @@ func _ready() -> void:
 	print(recipes)
 	%playerUI.RECIPES = recipes
 	
+var splash_timer: float = 0
 
 func handle_collection() -> void:
 	
@@ -44,20 +45,22 @@ func handle_collection() -> void:
 			completed_recipes += 1
 			%enemyManager.SOUP_OVERFLOW += 1
 			%enemyManager.SOUP_OVERFLOW2 += 1
-			%splashManager.delay_splash("Completed Recipe!", 0.2)
-			var delay = 0.2
+			splash_timer = max(splash_timer + 0.2, 0.2)
+			%splashManager.delay_splash("Completed Recipe!", splash_timer)
+			
 			for ingredient in recipe.keys():
-				delay += 0.2
-				%splashManager.delay_splash("-" + str(recipe[ingredient]) + " " + ingredient, delay)
+				splash_timer += 0.2
+				%splashManager.delay_splash("-" + str(recipe[ingredient]) + " " + ingredient, splash_timer)
 				in_cauldron[ingredient] -= recipe[ingredient]
-				recipes.erase(recipe)
+			recipes.erase(recipe)
 			generate_recipe()
 			%player.COOKING_TIMER += 15
 			break
 	%playerUI.RECIPES = recipes
 	%playerUI.COLLECTED = in_cauldron
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	splash_timer -= delta
 	var areas = collection.get_overlapping_areas()
 	for area in areas:
 		if !area.is_in_group("player_hitbox"):

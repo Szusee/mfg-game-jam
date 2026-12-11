@@ -9,7 +9,7 @@ func splash(text: String, _position: Vector2 = %player.position, lifetime: float
 	inst.position = _position
 	inst.init(text, lifetime)
 	add_child(inst)
-	
+
 func delay_splash(text: String, delay: float = 1.0, _position: Vector2 = Vector2(6767, 6767), lifetime: float = 1.0) -> void:
 	await get_tree().create_timer(delay).timeout
 	if _position == Vector2(6767, 6767):

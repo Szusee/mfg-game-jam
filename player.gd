@@ -350,4 +350,4 @@ func splash(text: String, _position: Vector2 = self.position, lifetime: float = 
 	%splashManager.splash(text, _position, lifetime)
 	
 func pickup_ingredient(key: String, amount: int = 1) -> void:
-	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount
+	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount * 10
