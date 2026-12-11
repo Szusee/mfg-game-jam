@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://boe1wa365pr3m" path="res://ui/recipe.tscn" id="2_lp0io"]
 [ext_resource type="Texture2D" uid="uid://d2d0orv8ncmn6" path="res://assets/heart_empty.png" id="3_iwa1g"]
 [ext_resource type="AudioStream" uid="uid://dbsut5b32p06x" path="res://assets/alarm.wav" id="4_iwa1g"]
+[ext_resource type="Theme" uid="uid://de1wol5owdfq0" path="res://ui/ui_theme.tres" id="5_ykvpg"]
 
 [node name="playerUI" type="Control" unique_id=159004268]
 layout_mode = 3
@@ -120,7 +121,8 @@ size_flags_vertical = 0
 
 [node name="timer_label" type="Label" parent="MarginContainer/CenterContainer" unique_id=331093603]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("5_ykvpg")
+theme_override_font_sizes/font_size = 96
 text = "00:00.000"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="MarginContainer/CenterContainer/timer_label" unique_id=773192863]

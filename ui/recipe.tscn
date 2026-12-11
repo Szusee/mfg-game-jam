@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://boe1wa365pr3m"]
 
 [ext_resource type="Script" uid="uid://dtnvd8ty7s06d" path="res://ui/recipe.gd" id="1_h2ud4"]
+[ext_resource type="Theme" uid="uid://de1wol5owdfq0" path="res://ui/ui_theme.tres" id="2_0eddh"]
 
 [node name="recipe" type="Control" unique_id=1419093984]
 custom_minimum_size = Vector2(128, 96)
@@ -28,6 +29,8 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/ingredient0" unique_id=2042498912]
 layout_mode = 2
+theme = ExtResource("2_0eddh")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Ingredient"
 
 [node name="ingredient1" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=169804673]
@@ -39,6 +42,8 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/ingredient1" unique_id=649937494]
 layout_mode = 2
+theme = ExtResource("2_0eddh")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Ingredient"
 
 [node name="ingredient2" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=2047401621]
@@ -50,4 +55,6 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/ingredient2" unique_id=1184591770]
 layout_mode = 2
+theme = ExtResource("2_0eddh")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Ingredient"

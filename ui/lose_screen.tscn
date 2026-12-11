@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://dg8t8jcudgj"]
 
 [ext_resource type="Script" uid="uid://cysv0t3j436gi" path="res://ui/lose_screen.gd" id="1_ehrbl"]
+[ext_resource type="Theme" uid="uid://de1wol5owdfq0" path="res://ui/ui_theme.tres" id="2_4psaa"]
+[ext_resource type="Texture2D" uid="uid://lugv7yr21e56" path="res://assets/scroll.png" id="3_qv3va"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_3gqc8"]
-font_size = 32
-
-[sub_resource type="LabelSettings" id="LabelSettings_ehrbl"]
-line_spacing = -8.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8ta3r"]
+texture = ExtResource("3_qv3va")
+texture_margin_left = 64.0
+texture_margin_top = 64.0
+texture_margin_right = 64.0
+texture_margin_bottom = 64.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3gqc8"]
 
@@ -18,6 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_4psaa")
 script = ExtResource("1_ehrbl")
 
 [node name="panel" type="Panel" parent="." unique_id=2139538423]
@@ -34,57 +38,67 @@ offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("2_4psaa")
+theme_override_styles/panel = SubResource("StyleBoxTexture_8ta3r")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="panel" unique_id=767935220]
+[node name="MarginContainer5" type="MarginContainer" parent="panel" unique_id=1060213223]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="panel/MarginContainer5" unique_id=767935220]
+layout_mode = 2
 alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="panel/VBoxContainer" unique_id=1573728929]
+[node name="MarginContainer" type="MarginContainer" parent="panel/MarginContainer5/VBoxContainer" unique_id=1573728929]
 layout_mode = 2
 
-[node name="maintext" type="Label" parent="panel/VBoxContainer/MarginContainer" unique_id=573776376]
+[node name="maintext" type="Label" parent="panel/MarginContainer5/VBoxContainer/MarginContainer" unique_id=573776376]
 layout_mode = 2
+theme = ExtResource("2_4psaa")
 text = "you died"
-label_settings = SubResource("LabelSettings_3gqc8")
 horizontal_alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="panel/VBoxContainer" unique_id=908187381]
+[node name="MarginContainer2" type="MarginContainer" parent="panel/MarginContainer5/VBoxContainer" unique_id=908187381]
 layout_mode = 2
 
-[node name="soupstext" type="Label" parent="panel/VBoxContainer/MarginContainer2" unique_id=1710064302]
+[node name="soupstext" type="Label" parent="panel/MarginContainer5/VBoxContainer/MarginContainer2" unique_id=1710064302]
+custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-text = "but you made 6 soups tho
-thats cool"
-label_settings = SubResource("LabelSettings_ehrbl")
+theme = ExtResource("2_4psaa")
+text = "UwU if this shows it's broken"
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="HSeparator" type="HSeparator" parent="panel/VBoxContainer" unique_id=2039450688]
+[node name="HSeparator" type="HSeparator" parent="panel/MarginContainer5/VBoxContainer" unique_id=2039450688]
 layout_mode = 2
 theme_override_constants/separation = 32
 theme_override_styles/separator = SubResource("StyleBoxEmpty_3gqc8")
 
-[node name="MarginContainer3" type="MarginContainer" parent="panel/VBoxContainer" unique_id=977906878]
+[node name="MarginContainer3" type="MarginContainer" parent="panel/MarginContainer5/VBoxContainer" unique_id=977906878]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_right = 32
 
-[node name="restrart" type="Button" parent="panel/VBoxContainer/MarginContainer3" unique_id=1811000347]
+[node name="restrart" type="Button" parent="panel/MarginContainer5/VBoxContainer/MarginContainer3" unique_id=1811000347]
 layout_mode = 2
+theme = ExtResource("2_4psaa")
 text = "restart"
 
-[node name="MarginContainer4" type="MarginContainer" parent="panel/VBoxContainer" unique_id=966150595]
+[node name="MarginContainer4" type="MarginContainer" parent="panel/MarginContainer5/VBoxContainer" unique_id=966150595]
 layout_mode = 2
 theme_override_constants/margin_left = 32
 theme_override_constants/margin_right = 32
 
-[node name="main_menu" type="Button" parent="panel/VBoxContainer/MarginContainer4" unique_id=1583379672]
+[node name="main_menu" type="Button" parent="panel/MarginContainer5/VBoxContainer/MarginContainer4" unique_id=1583379672]
 layout_mode = 2
+theme = ExtResource("2_4psaa")
 text = "main menu"
 
-[connection signal="button_down" from="panel/VBoxContainer/MarginContainer3/restrart" to="." method="_on_restrart_button_down"]
-[connection signal="button_down" from="panel/VBoxContainer/MarginContainer4/main_menu" to="." method="_on_main_menu_button_down"]
+[connection signal="button_down" from="panel/MarginContainer5/VBoxContainer/MarginContainer3/restrart" to="." method="_on_restrart_button_down"]
+[connection signal="button_down" from="panel/MarginContainer5/VBoxContainer/MarginContainer4/main_menu" to="." method="_on_main_menu_button_down"]

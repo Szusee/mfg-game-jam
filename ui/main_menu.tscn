@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cxncqls83hf4n"]
 
 [ext_resource type="Script" uid="uid://c8w8ty38w254c" path="res://ui/main_menu.gd" id="1_t7e0r"]
+[ext_resource type="Theme" uid="uid://de1wol5owdfq0" path="res://ui/ui_theme.tres" id="2_0dkrt"]
 
 [node name="mainMenu" type="Control" unique_id=690945309]
 layout_mode = 3
@@ -38,8 +39,11 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer2/VBoxContainer" unique_id=1659228049]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
+theme = ExtResource("2_0dkrt")
+theme_override_font_sizes/font_size = 128
 text = "BURTN CHIMKEN"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/CenterContainer/VBoxContainer2" unique_id=992229829]
 layout_mode = 2
@@ -48,13 +52,18 @@ theme_override_constants/margin_right = 150
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer" unique_id=84558663]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="play" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=278801902]
 layout_mode = 2
+theme = ExtResource("2_0dkrt")
+theme_override_font_sizes/font_size = 64
 text = "Play"
 
 [node name="quit" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=857991243]
 layout_mode = 2
+theme = ExtResource("2_0dkrt")
+theme_override_font_sizes/font_size = 64
 text = "Quit"
 
 [connection signal="button_down" from="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/play" to="." method="_on_play_button_down"]
