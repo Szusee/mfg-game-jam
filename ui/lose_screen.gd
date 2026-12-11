@@ -5,8 +5,9 @@ extends Control
 @export var GOOD_TRESHOLD: int = 15
 @export var SUPER_COOL_TRESHOLD: int = 45
 
-@onready var maintext: Label = $panel/VBoxContainer/MarginContainer/maintext
-@onready var soupstext: Label = $panel/VBoxContainer/MarginContainer2/soupstext
+@onready var maintext: Label = $panel/MarginContainer5/VBoxContainer/MarginContainer/maintext
+@onready var soupstext: Label = $panel/MarginContainer5/VBoxContainer/MarginContainer2/soupstext
+
 
 var messages_default: Array[String] = [
 	"you sadly made no soups :c",
