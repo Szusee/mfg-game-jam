@@ -327,7 +327,7 @@ func handle_attack(delta: float) -> void:
 			velocity.y -= JUMP_FORCE
 			hurtbox.add_to_group("player_hurtbox")
 
-func trigger_post_kill(position: Vector2) -> void:
+func trigger_post_kill(_position: Vector2) -> void:
 	canDash = true
 	if not is_on_floor():
 		comboTrue += 1
@@ -336,7 +336,7 @@ func trigger_post_kill(position: Vector2) -> void:
 			splash("Combo x" + str(comboTrue))
 		velocity.y = min(-POST_KILL_VLAUNCH, velocity.y)
 
-func _on_bounce_body_entered(body: Node2D) -> void:
+func _on_bounce_body_entered(_body: Node2D) -> void:
 	if floortime > 0.0:
 		bounce_particles.position.x = sign(velocity.x) * 16
 	else:
@@ -346,8 +346,8 @@ func _on_bounce_body_entered(body: Node2D) -> void:
 	jumpstate = true
 	velocity.y = -650
 	
-func splash(text: String, position: Vector2 = self.position, lifetime: float = 1.0) -> void:
-	%splashManager.splash(text, position, lifetime)
+func splash(text: String, _position: Vector2 = self.position, lifetime: float = 1.0) -> void:
+	%splashManager.splash(text, _position, lifetime)
 	
 func pickup_ingredient(key: String, amount: int = 1) -> void:
 	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount

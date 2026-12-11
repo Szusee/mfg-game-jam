@@ -3,6 +3,8 @@ extends Node2D
 @export var recipes: Array[Dictionary] = []
 @export var unlocked_food: Array[String] = []
 @export var in_cauldron: Dictionary[String, int] = {}
+@export var max_ingredient_count: int = 5
+@export var min_ingredient_count: int = 1
 
 @onready var collection: Area2D = $collection
 
@@ -10,11 +12,11 @@ var completed_recipes: int = 0
 
 func generate_recipe() -> void:
 	if unlocked_food.size() == 1:
-		recipes.append({unlocked_food[0]: randi_range(1, 15)})
+		recipes.append({unlocked_food[0]: randi_range(min_ingredient_count, max_ingredient_count)})
 	elif unlocked_food.size() == 2:
 		recipes.append({
-			unlocked_food[0]: randi_range(1, 15),
-			unlocked_food[1]: randi_range(1, 15)
+			unlocked_food[0]: randi_range(min_ingredient_count, max_ingredient_count),
+			unlocked_food[1]: randi_range(min_ingredient_count, max_ingredient_count)
 			})
 	else:
 		var idx1 = randi_range(0, unlocked_food.size() - 1)
@@ -35,9 +37,9 @@ func generate_recipe() -> void:
 			if idx2 == idx3:
 				idx2 = (idx1 + 1) % unlocked_food.size()
 		recipes.append({
-			unlocked_food[idx1]: randi_range(1, 15),
-			unlocked_food[idx2]: randi_range(1, 15),
-			unlocked_food[idx3]: randi_range(1, 15)
+			unlocked_food[idx1]: randi_range(min_ingredient_count, max_ingredient_count),
+			unlocked_food[idx2]: randi_range(min_ingredient_count, max_ingredient_count),
+			unlocked_food[idx3]: randi_range(min_ingredient_count, max_ingredient_count)
 			})
 
 # Called when the node enters the scene tree for the first time.
@@ -57,6 +59,8 @@ func handle_collection() -> void:
 				completeRecipe = false
 		if completeRecipe:
 			completed_recipes += 1
+			%enemyManager.SOUP_OVERFLOW += 1
+			%enemyManager.SOUP_OVERFLOW2 += 1
 			%splashManager.delay_splash("Completed Recipe!", 0.2)
 			var delay = 0.2
 			for ingredient in recipe.keys():

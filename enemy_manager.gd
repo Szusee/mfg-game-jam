@@ -4,12 +4,19 @@ extends Node2D
 @export var TARGET_ENEMY_COUNT: int = 5
 @export var X_MIN: float = -2000
 @export var X_MAX: float = 2000
+@export var UNLOCK_THRESHOLD: int = 5
+@export var INCREASE_THRESHOLD: int = 3
+@export var INCREASE_COUNT: int = 2 
+@export var SOUP_OVERFLOW: int = 0
+@export var SOUP_OVERFLOW2: int = 0
+var unlockedEnemies: int = 1
 
 @export_category("Enemies")
 @export var ENEMY_SCENES: Array[PackedScene]
+@export var ENEMY_NAMES: Array[String]
 
 func get_rand_enemy() -> PackedScene:
-	return ENEMY_SCENES[randi_range(0, ENEMY_SCENES.size() - 1)]
+	return ENEMY_SCENES[randi_range(0, unlockedEnemies - 1)]
 
 func spawn_new_enemy() -> void:
 	var enemy = get_rand_enemy().instantiate()
@@ -37,9 +44,20 @@ func spawn_new_enemy() -> void:
 	enemy.global_position = Vector2(x, -1000)
 	add_child(enemy)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if get_child_count() < TARGET_ENEMY_COUNT:
 		spawn_new_enemy()
+	
+	if SOUP_OVERFLOW >= UNLOCK_THRESHOLD && unlockedEnemies < ENEMY_NAMES.size():
+		unlockedEnemies += 1
+		SOUP_OVERFLOW -= UNLOCK_THRESHOLD
+		%cauldron.unlocked_food.append(ENEMY_NAMES[unlockedEnemies - 1])
+		
+	if SOUP_OVERFLOW2 >= INCREASE_THRESHOLD:
+		SOUP_OVERFLOW2 -= INCREASE_THRESHOLD
+		%cauldron.min_ingredient_count += INCREASE_COUNT
+		%cauldron.max_ingredient_count += INCREASE_COUNT
+		TARGET_ENEMY_COUNT += 1
 	
 	for node in get_children():
 		# not in view

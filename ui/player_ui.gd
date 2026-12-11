@@ -85,6 +85,8 @@ func _process(_delta: float) -> void:
 		c.ingredient_names.clear()
 		c.ingredient_targets.clear()
 		c.ingredient_counts.clear()
+		if idx >= RECIPES.size():
+			break
 		for k in RECIPES[idx].keys():
 			c.ingredient_names.append(k)
 			c.ingredient_targets.append(RECIPES[idx][k])
