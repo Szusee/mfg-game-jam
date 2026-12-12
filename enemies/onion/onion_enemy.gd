@@ -5,7 +5,8 @@ extends Enemy
 @export var ATTACK_COOLDOWN: float = 1
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-const ONION_EXPODE = preload("uid://bky78bu5r7nb1")
+#const ONION_EXPODE = preload("uid://bky78bu5r7nb1")
+const ONION_EXPODE = preload("res://enemies/onion/onion_explode_2.tscn")
 
 var attack_timer: float = 99999
 var exploded: bool = false
@@ -23,7 +24,7 @@ func enemy_update(delta: float) -> void:
 		hurtbox.add_to_group("hurtbox")
 		var inst = ONION_EXPODE.instantiate()
 		add_child(inst)
-		inst.emitting = true
+		#inst.emitting = true
 		exploded = true
 	if attack_timer < -2:
 		get_parent().remove_child(self)

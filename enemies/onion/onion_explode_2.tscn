@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://dbq1fbr5gl6uu"]
+
+[ext_resource type="Script" uid="uid://c2a2o5xmoxtgu" path="res://enemies/onion/onion_explode_2.gd" id="1_7l32n"]
+[ext_resource type="PhysicsMaterial" uid="uid://bsxqqqp1ues41" path="res://effects/death_fx_physmat.tres" id="1_l3pjx"]
+[ext_resource type="Texture2D" uid="uid://b0h1dt5xwlutd" path="res://assets/deathparticle1.png" id="4_n3g7f"]
+[ext_resource type="Script" uid="uid://3heeai2c7uwc" path="res://effects/start_particles.gd" id="5_c7mc2"]
+[ext_resource type="Texture2D" uid="uid://d1hfwsa2kjvhi" path="res://assets/deathparticle2.png" id="6_2xx30"]
+[ext_resource type="Texture2D" uid="uid://bwqjkdujc4url" path="res://assets/deathparticle3.png" id="7_t2qw7"]
+[ext_resource type="Texture2D" uid="uid://cgwx661jdxcak" path="res://assets/deathparticle4.png" id="8_hyiub"]
+[ext_resource type="Texture2D" uid="uid://bx7wx5js385rc" path="res://enemies/onion/onion_explode.png" id="8_l3pjx"]
+[ext_resource type="Texture2D" uid="uid://dvpydpcuxeivg" path="res://assets/airparticle.png" id="9_ipgjm"]
+
+[sub_resource type="Gradient" id="Gradient_4ciat"]
+offsets = PackedFloat32Array(0, 0.7717391, 0.9963768)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ipgjm"]
+radius = 6.0
+
+[sub_resource type="Curve" id="Curve_02qt8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8013245, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_672og"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.034013607, 0.13405797, 0.49659863, 0.7414966, 0.98550725)
+colors = PackedColorArray(0.8745098, 0.44313726, 0.11764706, 1, 0.39215687, 0.03137255, 0.078431375, 1, 0.59607846, 0.050980393, 0.11764706, 1, 0.5137255, 0.078431375, 0.12941177, 1, 0.37254903, 0.8039216, 0.88235295, 1)
+
+[node name="onion_dead" type="Node2D" unique_id=1381512875]
+script = ExtResource("1_7l32n")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1315422135]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("4_n3g7f")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.66, 0.17050004, 0.072600015, 1)
+color_ramp = SubResource("Gradient_4ciat")
+script = ExtResource("5_c7mc2")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=1914743861]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("6_2xx30")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.66, 0.17050004, 0.072600015, 1)
+color_ramp = SubResource("Gradient_4ciat")
+script = ExtResource("5_c7mc2")
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=1554769376]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("7_t2qw7")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.66, 0.17050004, 0.072600015, 1)
+color_ramp = SubResource("Gradient_4ciat")
+script = ExtResource("5_c7mc2")
+
+[node name="CPUParticles2D4" type="CPUParticles2D" parent="." unique_id=535624029]
+position = Vector2(0, 1)
+emitting = false
+amount = 2
+texture = ExtResource("8_hyiub")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 511.935)
+initial_velocity_max = 144.25
+angular_velocity_min = -200.51
+angular_velocity_max = 291.64
+angle_min = -720.0
+angle_max = 720.0
+color = Color(0.66, 0.17050004, 0.072600015, 1)
+color_ramp = SubResource("Gradient_4ciat")
+script = ExtResource("5_c7mc2")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=190197489]
+position = Vector2(-6, -6)
+physics_material_override = ExtResource("1_l3pjx")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1774914924]
+texture = ExtResource("8_l3pjx")
+offset = Vector2(-2.5, -2.5)
+hframes = 6
+vframes = 4
+frame = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=920188222]
+shape = SubResource("CircleShape2D_ipgjm")
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="." unique_id=493955242]
+position = Vector2(6, -6)
+physics_material_override = ExtResource("1_l3pjx")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D2" unique_id=1207712845]
+texture = ExtResource("8_l3pjx")
+offset = Vector2(2.5, -2.5)
+hframes = 6
+vframes = 4
+frame = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D2" unique_id=1533667846]
+shape = SubResource("CircleShape2D_ipgjm")
+
+[node name="RigidBody2D3" type="RigidBody2D" parent="." unique_id=374100932]
+position = Vector2(-6, 6)
+physics_material_override = ExtResource("1_l3pjx")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D3" unique_id=1756089586]
+texture = ExtResource("8_l3pjx")
+offset = Vector2(-2.5, 2.5)
+hframes = 6
+vframes = 4
+frame = 22
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D3" unique_id=111986767]
+shape = SubResource("CircleShape2D_ipgjm")
+
+[node name="RigidBody2D4" type="RigidBody2D" parent="." unique_id=1989041346]
+position = Vector2(6, 6)
+physics_material_override = ExtResource("1_l3pjx")
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D4" unique_id=705000610]
+texture = ExtResource("8_l3pjx")
+offset = Vector2(2.5, 2.5)
+hframes = 6
+vframes = 4
+frame = 23
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D4" unique_id=79318406]
+shape = SubResource("CircleShape2D_ipgjm")
+
+[node name="CPUParticles2D5" type="CPUParticles2D" parent="." unique_id=595271847]
+emitting = false
+amount = 256
+texture = ExtResource("9_ipgjm")
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 16.0
+spread = 180.0
+initial_velocity_max = 319.52
+scale_amount_curve = SubResource("Curve_02qt8")
+color_initial_ramp = SubResource("Gradient_672og")
+script = ExtResource("5_c7mc2")
