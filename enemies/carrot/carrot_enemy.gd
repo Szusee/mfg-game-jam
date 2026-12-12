@@ -28,6 +28,8 @@ var air_time: float = 0
 @onready var particles = $particles
 @onready var landingParticles = $landingParticles
 @onready var rocket: AudioStreamPlayer = $Rocket
+@onready var rocket_out: AudioStreamPlayer = $RocketOut
+@onready var rocket_in: AudioStreamPlayer = $RocketIn
 
 func enemy_update(delta: float) -> void:
 	particles.emitting = state == State.SHOOTING
@@ -76,6 +78,8 @@ func enemy_update(delta: float) -> void:
 				animated_sprite_2d.play("charge", 1 / CHARGE_TIME)
 				state = State.CHARGING
 				charge_time = CHARGE_TIME
+				rocket_in.pitch_scale = randf_range(0.9, 1.1)
+				rocket_in.play()
 		State.CHARGING:
 			var targetrot = position.angle_to_point(player.position)
 			var t = charge_time / CHARGE_TIME
@@ -92,7 +96,7 @@ func enemy_update(delta: float) -> void:
 				velocity = (player.position - position).normalized() * LAUNCH_FORCE
 				hurtbox.add_to_group("hurtbox")
 				hurtbox.add_to_group("carrotlaunch")
-				rocket.pitch_scale = randf_range(0.9, 1.1)
+				rocket.pitch_scale = rocket_in.pitch_scale
 				rocket.play()
 		State.SHOOTING:
 			air_time -= delta
@@ -108,6 +112,8 @@ func enemy_update(delta: float) -> void:
 				animated_sprite_2d.modulate = Color.WHITE
 				collision_mask |= 2
 				rocket.stop()
+				rocket_out.pitch_scale = rocket.pitch_scale
+				rocket_out.play()
 	
 	cooldown -= delta
 	move_and_slide()

@@ -197,6 +197,8 @@ func movement_vert(delta: float) -> void:
 		jumpstate = false
 	
 	if floortime > 0 and jumpbuffertime > 0:
+		woosh.pitch_scale = randf_range(0.8, 1.2)
+		woosh.play()
 		if dashJumpTimer > 0:
 			velocity.x = DASH_JUMP_SPEED * dashDir
 			dashCooldown = DASH_JUMP_BUFFER
@@ -240,6 +242,8 @@ func movement_walljumps(delta: float):
 		storedWallSpeedTime = WALLJUMP_PRESERVE_SPEED_TIME
 	
 	if jumpbuffertime > 0 and wallTime > 0:
+		woosh.pitch_scale = randf_range(0.8, 1.2)
+		woosh.play()
 		var speed = storedWallSpeed if storedWallSpeedTime > 0 else 0.0
 			
 		velocity.x = wallDir * max(speed * WALLJUMP_BOUNCE_MULT, WALLJUMP_HORIZ_FORCE)

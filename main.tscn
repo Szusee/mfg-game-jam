@@ -511,6 +511,7 @@ volume_db = -15.0
 
 [node name="Woosh" type="AudioStreamPlayer" parent="player" unique_id=1080634805]
 stream = ExtResource("14_ryguw")
+max_polyphony = 32
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 unique_name_in_owner = true
