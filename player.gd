@@ -58,6 +58,9 @@ const WALLJUMP_PARTICLES2 = preload("res://effects/walljump_particles2.tscn")
 @onready var attackSlashLeft = $attackSlashLeft
 @onready var attackSlashRight = $attackSlashRight
 @onready var attackSlashDown = $attackSlashDown
+@onready var atk: AudioStreamPlayer = $Atk
+@onready var hit: AudioStreamPlayer = $Hit
+@onready var run: AudioStreamPlayer = $Run
 
 var attackDir = -1
 
@@ -148,7 +151,10 @@ func movement_horiz(delta: float) -> void:
 	else:
 		# xaccel cant push velocity over cap
 		var xvelold = velocity.x
-				
+	
+		if is_on_floor() and abs(xinput) > 0.5 and !run.playing:
+			run.pitch_scale = randf_range(0.7, 1.2)
+			run.play()
 		if abs(xvelold) <= MAX_SPEED or (sign(velocity.x) != sign(xinput) and sign(xinput) != 0):
 			velocity.x += xinput * ACCELERATION
 			velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
@@ -161,6 +167,8 @@ func movement_horiz(delta: float) -> void:
 	dust_particles.emitting = is_on_floor() and abs(velocity.x) > 225
 	
 	player_sprite.flip_h = true if sign(velocity.x) < 0 else false;
+	
+		
 
 var jumpstate: bool = true
 
@@ -262,7 +270,8 @@ func handle_hitbox(delta: float) -> void:
 		if invincibilityTime <= 0.0:
 			if area.is_in_group("hurtbox"):
 				%camParent.Shake(0.2, 5.0)
-				HP -= 1
+				#HP -= 1
+				hit.play()
 				invincibilityTime = INVINCIBILITY
 				if area.is_in_group("carrotlaunch"):
 					velocity += Vector2.from_angle(area.global_rotation + PI / 2) * 400 + Vector2.UP * 200
@@ -328,6 +337,7 @@ func handle_attack(delta: float) -> void:
 			hurtbox.position.y = 0
 			hurtbox.position.x = attackDir * 15
 			hurtbox.rotation_degrees = 0
+			atk.play()
 			hurtbox.add_to_group("player_hurtbox")
 		elif down:
 			attack_cooldown = ATTACK_COOLDOWN + ATTACK_ACTIVE
@@ -335,6 +345,7 @@ func handle_attack(delta: float) -> void:
 			hurtbox.position.y = attackDir * 15
 			hurtbox.rotation_degrees = 90
 			velocity.y -= JUMP_FORCE
+			atk.play()
 			hurtbox.add_to_group("player_hurtbox")
 
 func trigger_post_kill(_position: Vector2) -> void:
