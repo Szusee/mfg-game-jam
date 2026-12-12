@@ -186,12 +186,15 @@ metadata/_custom_type_script = "uid://dtjnw3g51mh7i"
 
 [node name="Rocket" type="AudioStreamPlayer" parent="." unique_id=1126026958]
 stream = ExtResource("3_ohind")
+volume_db = -15.0
 
 [node name="RocketOut" type="AudioStreamPlayer" parent="." unique_id=107505549]
 stream = ExtResource("4_tgyjw")
+volume_db = -15.0
 
 [node name="RocketIn" type="AudioStreamPlayer" parent="." unique_id=423766021]
 stream = ExtResource("5_vt38u")
+volume_db = -15.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=574378650]
 shape = SubResource("CapsuleShape2D_1dw7f")

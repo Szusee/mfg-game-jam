@@ -15,6 +15,13 @@ var unlockedEnemies: int = 1
 @export var ENEMY_SCENES: Array[PackedScene]
 @export var ENEMY_NAMES: Array[String]
 
+func _ready() -> void:
+	TARGET_ENEMY_COUNT *= state.EnemyCountMultiplier
+	if state.EnemyCountMultiplier == 11:
+		INCREASE_THRESHOLD = 1
+	elif state.EnemyCountMultiplier >= 5:
+		INCREASE_THRESHOLD = 2
+
 func get_rand_enemy() -> PackedScene:
 	return ENEMY_SCENES[randi_range(0, unlockedEnemies - 1)]
 

@@ -1,5 +1,6 @@
 extends Control
 
+@onready var h_slider: HSlider = $MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/HSlider
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,6 +14,7 @@ func _process(_delta: float) -> void:
 const MAIN = preload("uid://oyrq3xn4x7u1")
 
 func _on_play_button_down() -> void:
+	state.EnemyCountMultiplier = int(h_slider.value)
 	get_tree().change_scene_to_packed(MAIN)
 
 

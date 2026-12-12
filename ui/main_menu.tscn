@@ -69,6 +69,14 @@ theme = ExtResource("2_0dkrt")
 theme_override_font_sizes/font_size = 64
 text = "Play"
 
+[node name="HSlider" type="HSlider" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=1446837304]
+layout_mode = 2
+min_value = 1.0
+max_value = 11.0
+value = 1.0
+tick_count = 11
+ticks_on_borders = true
+
 [node name="quit" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=857991243]
 custom_minimum_size = Vector2(256, 64)
 layout_mode = 2
