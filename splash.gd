@@ -2,6 +2,9 @@ extends Node2D
 
 @export var VELOCITY = -10
 @export var GRAVITY = 10
+@export var SPLASH_SCALE = 1.0
+@export var SPLASH_VOLUME = 0.0
+@onready var splash: AudioStreamPlayer = $textParent/Splash
 
 var label: Label = null
 
@@ -11,6 +14,9 @@ var velocity = 0.0
 
 func _ready() -> void:
 	velocity = VELOCITY
+	splash.volume_db = SPLASH_VOLUME
+	splash.pitch_scale = SPLASH_SCALE
+	splash.play()
 
 func init(text: String, t: float) -> void:
 	label = $textParent/label

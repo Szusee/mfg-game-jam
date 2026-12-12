@@ -46,11 +46,11 @@ func handle_collection() -> void:
 			%enemyManager.SOUP_OVERFLOW += 1
 			%enemyManager.SOUP_OVERFLOW2 += 1
 			splash_timer = max(splash_timer + 0.2, 0.2)
-			%splashManager.delay_splash("Completed Recipe!", splash_timer)
+			%splashManager.delay_splash("Completed Recipe!", splash_timer, Vector2(6767,6767), 1.0, -20.0)
 			
 			for ingredient in recipe.keys():
 				splash_timer += 0.2
-				%splashManager.delay_splash("-" + str(recipe[ingredient]) + " " + ingredient, splash_timer)
+				%splashManager.delay_splash("-" + str(recipe[ingredient]) + " " + ingredient, splash_timer, Vector2(6767,6767), 1.0, -20.0)
 				in_cauldron[ingredient] -= recipe[ingredient]
 			recipes.erase(recipe)
 			generate_recipe()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dcbf3k1bsjvy4"]
 
 [ext_resource type="Script" uid="uid://rts6dqgmmp2j" path="res://splash.gd" id="1_og42e"]
+[ext_resource type="AudioStream" uid="uid://c3p24rn7nv0th" path="res://assets/sfx/splash.mp3" id="2_16rru"]
 
 [node name="splash" type="Node2D" unique_id=417071409]
 script = ExtResource("1_og42e")
@@ -9,6 +10,10 @@ GRAVITY = 140
 
 [node name="textParent" type="Node2D" parent="." unique_id=933515876]
 scale = Vector2(0.5, 0.5)
+
+[node name="Splash" type="AudioStreamPlayer" parent="textParent" unique_id=1510950380]
+stream = ExtResource("2_16rru")
+volume_db = -20.0
 
 [node name="label" type="Label" parent="textParent" unique_id=1992163158]
 anchors_preset = 8
