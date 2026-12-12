@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://disieikg2ypxa" path="res://cauldron.gd" id="8_kek77"]
 [ext_resource type="PackedScene" uid="uid://c4vsfvrw1dqsw" path="res://enemies/leek/leek_enemy.tscn" id="10_dg77c"]
 [ext_resource type="Texture2D" uid="uid://dvtgubksdxqn2" path="res://assets/walkdust.png" id="11_cegan"]
+[ext_resource type="AudioStream" uid="uid://i8d052oxaybp" path="res://assets/sfx/boing.mp3" id="11_d13ii"]
 [ext_resource type="AudioStream" uid="uid://cml7wf036epqx" path="res://assets/sfx/atk.mp3" id="11_getpj"]
 [ext_resource type="AudioStream" uid="uid://esgro3jxotxk" path="res://assets/sfx/hit.wav" id="12_ryguw"]
 [ext_resource type="AudioStream" uid="uid://cspgi6y570btu" path="res://assets/sfx/run.mp3" id="13_getpj"]
@@ -492,6 +493,9 @@ angle_min = -720.0
 angle_max = 720.0
 color = Color(0.7647059, 0.7647059, 0.7647059, 0.4392157)
 color_ramp = SubResource("Gradient_cegan")
+
+[node name="Boing" type="AudioStreamPlayer" parent="player" unique_id=213388044]
+stream = ExtResource("11_d13ii")
 
 [node name="Atk" type="AudioStreamPlayer" parent="player" unique_id=130937171]
 stream = ExtResource("11_getpj")

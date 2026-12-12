@@ -62,6 +62,7 @@ const WALLJUMP_PARTICLES2 = preload("res://effects/walljump_particles2.tscn")
 @onready var hit: AudioStreamPlayer = $Hit
 @onready var run: AudioStreamPlayer = $Run
 @onready var woosh: AudioStreamPlayer = $Woosh
+@onready var boing: AudioStreamPlayer = $Boing
 
 var attackDir = -1
 
@@ -371,6 +372,9 @@ func _on_bounce_body_entered(_body: Node2D) -> void:
 	else:
 		bounce_particles.position.x = 0
 	bounce_particles.emitting = true
+	
+	boing.pitch_scale = randf_range(0.7, 1.2)
+	boing.play()
 	
 	jumpstate = true
 	velocity.y = -650
