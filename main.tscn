@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://esgro3jxotxk" path="res://assets/sfx/hit.wav" id="12_ryguw"]
 [ext_resource type="AudioStream" uid="uid://cspgi6y570btu" path="res://assets/sfx/run.mp3" id="13_getpj"]
 [ext_resource type="PackedScene" uid="uid://n7vige8aj8v2" path="res://enemies/onion/onion_enemy.tscn" id="14_074og"]
+[ext_resource type="AudioStream" uid="uid://dju382k5p6cop" path="res://assets/sfx/woosh.wav" id="14_ryguw"]
 [ext_resource type="Script" uid="uid://ccbehas3ma6xh" path="res://splash_manager.gd" id="15_vivmo"]
 [ext_resource type="PackedScene" uid="uid://dcbf3k1bsjvy4" path="res://effects/splash.tscn" id="16_2cqfq"]
 
@@ -503,6 +504,9 @@ volume_db = -12.0
 [node name="Run" type="AudioStreamPlayer" parent="player" unique_id=351066788]
 stream = ExtResource("13_getpj")
 volume_db = -15.0
+
+[node name="Woosh" type="AudioStreamPlayer" parent="player" unique_id=1080634805]
+stream = ExtResource("14_ryguw")
 
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 unique_name_in_owner = true
