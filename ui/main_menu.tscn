@@ -2,8 +2,32 @@
 
 [ext_resource type="Script" uid="uid://c8w8ty38w254c" path="res://ui/main_menu.gd" id="1_t7e0r"]
 [ext_resource type="Theme" uid="uid://de1wol5owdfq0" path="res://ui/ui_theme.tres" id="2_0dkrt"]
+[ext_resource type="Texture2D" uid="uid://qvjsxhid7yfv" path="res://assets/sliderarrow.png" id="3_rmr83"]
+[ext_resource type="Texture2D" uid="uid://b3q22sver75m5" path="res://assets/ablackverticalsmallbarthatisonlyusedforthemainmenuslider.png" id="4_8uxxo"]
+[ext_resource type="Texture2D" uid="uid://dcvt4tmuemdik" path="res://assets/clouds.png" id="5_8uxxo"]
+[ext_resource type="Texture2D" uid="uid://cobsp40icjl2r" path="res://assets/tilemap.png" id="6_ei257"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0dkrt"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ei257"]
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_rmr83"]
+thickness = 4
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_8uxxo"]
+thickness = 4
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ei257"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 4
+particles_anim_loop = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p8ri8"]
+texture = ExtResource("6_ei257")
+axis_stretch_horizontal = 1
+region_rect = Rect2(0, 0, 16, 16)
 
 [node name="mainMenu" type="Control" unique_id=690945309]
 layout_mode = 3
@@ -69,8 +93,29 @@ theme = ExtResource("2_0dkrt")
 theme_override_font_sizes/font_size = 64
 text = "Play"
 
-[node name="HSlider" type="HSlider" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=1446837304]
+[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=1674628157]
 layout_mode = 2
+theme = ExtResource("2_0dkrt")
+text = "  difficulty (i think?)"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2" unique_id=590933752]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 6
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/MarginContainer" unique_id=1446837304]
+layout_mode = 2
+theme_override_constants/center_grabber = 1
+theme_override_constants/grabber_offset = -12
+theme_override_constants/tick_offset = -4
+theme_override_icons/grabber = ExtResource("3_rmr83")
+theme_override_icons/grabber_highlight = ExtResource("3_rmr83")
+theme_override_icons/grabber_disabled = ExtResource("3_rmr83")
+theme_override_icons/tick = ExtResource("4_8uxxo")
+theme_override_styles/slider = SubResource("StyleBoxLine_ei257")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_rmr83")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_8uxxo")
 min_value = 1.0
 max_value = 11.0
 value = 1.0
@@ -84,6 +129,37 @@ focus_mode = 0
 theme = ExtResource("2_0dkrt")
 theme_override_font_sizes/font_size = 64
 text = "Quit"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=946050063]
+z_index = -3333
+material = SubResource("CanvasItemMaterial_ei257")
+position = Vector2(1442, 314)
+amount = 250
+texture = ExtResource("5_8uxxo")
+lifetime = 200.0
+preprocess = 200.0
+emission_shape = 3
+emission_rect_extents = Vector2(1, 1000)
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 160.0
+scale_amount_min = 4.0
+scale_amount_max = 4.0
+anim_offset_max = 1.0
+
+[node name="Panel" type="Panel" parent="." unique_id=2081366317]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(4, 1)
+theme_override_styles/panel = SubResource("StyleBoxTexture_p8ri8")
 
 [connection signal="button_down" from="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/play" to="." method="_on_play_button_down"]
 [connection signal="button_down" from="MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/quit" to="." method="_on_quit_button_down"]

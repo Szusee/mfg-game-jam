@@ -15,7 +15,6 @@ extends Control
 @onready var hp_2: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp2
 @onready var hp_3: TextureRect = $MarginContainer/VBoxContainer/MarginContainer2/GridContainer/hp3
 @onready var timer_label: Label = $MarginContainer/CenterContainer/timer_label
-@onready var audio_stream_player: AudioStreamPlayer = $MarginContainer/CenterContainer/timer_label/AudioStreamPlayer
 @onready var recipes_container: HBoxContainer = $MarginContainer/recipesContainer
 
 # Called when the node enters the scene tree for the first time.
@@ -62,16 +61,10 @@ func _process(_delta: float) -> void:
 	else:
 		timer_label.text += ".00" + str(ms)
 		
-	if TIMER < 5 && !audio_stream_player.playing:
-		audio_stream_player.play()
-	elif TIMER >= 5:
-		audio_stream_player.stop()
-		
 	var timer_scale = clampf(lerpf(1, 5, (5 - TIMER) / 5), 1, 5)
-	audio_stream_player.volume_linear = clampf((5 - TIMER) / 5, 0, 1)
 	timer_label.add_theme_font_size_override("font_size", timer_scale * 96)
 	var red = Color(0.659, 0.0, 0.0, 1.0)
-	var white = Color(1.0, 1.0, 1.0, 1.0)
+	var white = Color(0.0, 0.0, 0.0, 1.0)
 	var percent = clampf((10 - TIMER) / 5, 0, 1)
 	var timer_color = white.lerp(red, percent)
 	

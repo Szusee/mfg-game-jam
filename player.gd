@@ -280,7 +280,7 @@ func handle_hitbox(delta: float) -> void:
 		if invincibilityTime <= 0.0:
 			if area.is_in_group("hurtbox"):
 				%camParent.Shake(0.2, 5.0)
-				#HP -= 1
+				HP -= 1
 				hit.pitch_scale = randf_range(0.7, 1.2)
 				hit.play()
 				invincibilityTime = INVINCIBILITY
@@ -387,4 +387,4 @@ func splash(text: String, _position: Vector2 = self.position, lifetime: float = 
 	%splashManager.splash(text, _position, lifetime)
 	
 func pickup_ingredient(key: String, amount: int = 1) -> void:
-	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount * 10
+	%cauldron.in_cauldron[key] = %cauldron.in_cauldron.get(key, 0) + amount

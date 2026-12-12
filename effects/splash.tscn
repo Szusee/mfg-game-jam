@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rts6dqgmmp2j" path="res://splash.gd" id="1_og42e"]
 [ext_resource type="AudioStream" uid="uid://c3p24rn7nv0th" path="res://assets/sfx/splash.mp3" id="2_16rru"]
+[ext_resource type="Theme" uid="uid://de1wol5owdfq0" path="res://ui/ui_theme.tres" id="3_jiu6h"]
 
 [node name="splash" type="Node2D" unique_id=417071409]
 script = ExtResource("1_og42e")
@@ -27,6 +28,7 @@ offset_right = 110.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_jiu6h")
 text = "i am a meaningless message"
 horizontal_alignment = 1
 vertical_alignment = 1

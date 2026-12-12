@@ -34,7 +34,7 @@ func _process(_delta: float) -> void:
 		var a = ingredient_counts.get(ingredient_names[0], 0)
 		var b = ingredient_targets[0]
 		label0.text = str(a) + "/" + str(b)
-		label0.modulate = Color.GREEN if a >= b else Color.WHITE
+		label0.modulate = Color.DARK_GREEN if a >= b else Color.BLACK
 	else:
 		texture_rect0.texture = null
 		label0.text = ""
@@ -43,7 +43,7 @@ func _process(_delta: float) -> void:
 		var a = ingredient_counts.get(ingredient_names[1], 0)
 		var b = ingredient_targets[1]
 		label1.text = str(a) + "/" + str(b)
-		label1.modulate = Color.GREEN if a >= b else Color.WHITE
+		label1.modulate = Color.DARK_GREEN if a >= b else Color.BLACK
 	else:
 		texture_rect1.texture = null
 		label1.text = ""
@@ -52,7 +52,7 @@ func _process(_delta: float) -> void:
 		var a = ingredient_counts.get(ingredient_names[2], 0)
 		var b = ingredient_targets[2]
 		label2.text = str(a) + "/" + str(b)
-		label2.modulate = Color.GREEN if a >= b else Color.WHITE
+		label2.modulate = Color.DARK_GREEN if a >= b else Color.BLACK
 	else:
 		texture_rect2.texture = null
 		label2.text = ""

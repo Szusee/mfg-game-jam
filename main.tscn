@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://c0q10ywq5rqrd" path="res://enemy_manager.gd" id="4_ycdy4"]
 [ext_resource type="Texture2D" uid="uid://c5lghhcvhft1h" path="res://assets/atkslash.png" id="5_efxa6"]
 [ext_resource type="Script" uid="uid://b7l4a1d6mrch7" path="res://player_camera.gd" id="5_yaehf"]
+[ext_resource type="Texture2D" uid="uid://cuij8voqptc6w" path="res://assets/gradient.png" id="6_1u8w0"]
+[ext_resource type="Texture2D" uid="uid://dcvt4tmuemdik" path="res://assets/clouds.png" id="7_0odxb"]
 [ext_resource type="PackedScene" uid="uid://bfignf50jt6ic" path="res://enemies/carrot/carrot_enemy.tscn" id="8_4c57u"]
 [ext_resource type="Texture2D" uid="uid://crqfmhj77javs" path="res://assets/cauldron.png" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://disieikg2ypxa" path="res://cauldron.gd" id="8_kek77"]
@@ -23,6 +25,12 @@
 [ext_resource type="AudioStream" uid="uid://dju382k5p6cop" path="res://assets/sfx/woosh.wav" id="14_ryguw"]
 [ext_resource type="Script" uid="uid://ccbehas3ma6xh" path="res://splash_manager.gd" id="15_vivmo"]
 [ext_resource type="PackedScene" uid="uid://dcbf3k1bsjvy4" path="res://effects/splash.tscn" id="16_2cqfq"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_lswn8"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 4
+particles_anim_loop = false
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0xm2m"]
 texture = ExtResource("1_ig7tw")
@@ -278,6 +286,23 @@ radius = 70.0
 [node name="Node2D" type="Node2D" unique_id=874472954]
 process_mode = 1
 
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1081656314]
+z_index = -3333
+material = SubResource("CanvasItemMaterial_lswn8")
+position = Vector2(1442, -574)
+amount = 1000
+texture = ExtResource("7_0odxb")
+lifetime = 200.0
+preprocess = 200.0
+emission_shape = 3
+emission_rect_extents = Vector2(1, 1000)
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 40.0
+anim_offset_max = 1.0
+
 [node name="Hud" type="CanvasLayer" parent="." unique_id=496181043]
 
 [node name="playerUI" parent="Hud" unique_id=159004268 instance=ExtResource("4_1bvp3")]
@@ -338,6 +363,12 @@ drag_vertical_enabled = true
 drag_vertical_offset = -0.05
 drag_left_margin = 0.1
 drag_right_margin = 0.1
+
+[node name="Sprite2D" type="Sprite2D" parent="player/camParent/Camera2D" unique_id=541985015]
+modulate = Color(1, 1, 1, 0.5137255)
+z_index = -4096
+scale = Vector2(2, 0.5)
+texture = ExtResource("6_1u8w0")
 
 [node name="playerSprite" type="AnimatedSprite2D" parent="player" unique_id=1299432987]
 position = Vector2(0, -8)
@@ -530,8 +561,8 @@ max_polyphony = 32
 [node name="enemyManager" type="Node2D" parent="." unique_id=1380092671]
 unique_name_in_owner = true
 script = ExtResource("4_ycdy4")
-X_MIN = -900.0
-X_MAX = 1400.0
+X_MIN = -1250.0
+X_MAX = 1350.0
 INCREASE_THRESHOLD = 6
 ENEMY_SCENES = Array[PackedScene]([ExtResource("10_dg77c"), ExtResource("8_4c57u"), ExtResource("14_074og")])
 ENEMY_NAMES = Array[String](["Leek", "Carrot", "Onion"])

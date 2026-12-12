@@ -1,6 +1,6 @@
 extends Control
 
-@onready var h_slider: HSlider = $MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/HSlider
+@onready var h_slider: HSlider = $MarginContainer/CenterContainer/VBoxContainer2/MarginContainer/VBoxContainer2/MarginContainer/HSlider
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
