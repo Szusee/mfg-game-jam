@@ -78,7 +78,9 @@ func _physics_process(delta: float) -> void:
 	movement_walljumps(delta)
 	movement_dash()
 	
-	%playerUI.CAN_DASH = canDash
+	dashCooldown -= delta
+	
+	%playerUI.CAN_DASH = dashCooldown < 0.0
 	%playerUI.SPEED = velocity
 	%playerUI.HP = HP
 	%playerUI.TIMER = COOKING_TIMER
@@ -109,14 +111,14 @@ func _physics_process(delta: float) -> void:
 	handle_hitbox(delta)
 	handle_attack(delta)
 
-var canDash: bool = false
+var dashCooldown: float = 0.0
 var dashJumpTimer: float = 0.0
 var dashDir = 1
 
 func movement_dash() -> void:
 	var justDashed: bool = false
 	
-	if(canDash && Input.is_action_just_pressed("move_dash")):
+	if(dashCooldown < 0 && Input.is_action_just_pressed("move_dash")):
 		dashDir = sign(Input.get_axis("move_left", "move_right"))
 		
 		if dashDir != 0:
@@ -125,7 +127,7 @@ func movement_dash() -> void:
 				velocity.x = -DASH_LOSS * velocity.x
 			else:
 				velocity.x += dashDir * 50
-			canDash = false
+			dashCooldown = 9999
 			justDashed = true
 			
 			dash_particles.scale.x = dashDir
@@ -134,7 +136,7 @@ func movement_dash() -> void:
 			dashJumpTimer = DASH_JUMP_BUFFER
 	
 	if(is_on_floor() && !justDashed):
-		canDash = true
+		dashCooldown = min(dashCooldown, 0.5)
 		
 	dash_particles.emitting = dashJumpTimer > 0.05
 
@@ -183,9 +185,9 @@ func movement_vert(delta: float) -> void:
 		jumpstate = false
 	
 	if floortime > 0 and jumpbuffertime > 0:
-		if dashJumpTimer > 0:
-			velocity.x = DASH_JUMP_SPEED * dashDir
-			canDash = false
+		#if dashJumpTimer > 0:
+			#velocity.x = DASH_JUMP_SPEED * dashDir
+			#canDash = false
 		
 		floortime = -1
 		jumpbuffertime = -1
@@ -232,7 +234,7 @@ func movement_walljumps(delta: float):
 		velocity.y = min(velocity.y, -WALLJUMP_VERT_FORCE)
 		jumpstate = true
 		
-		canDash = true
+		dashCooldown = min(0.5, dashCooldown)
 		
 		var inst = WALLJUMP_PARTICLES2.instantiate()
 		inst.position.x = -8 * wallDir
@@ -334,11 +336,13 @@ func handle_attack(delta: float) -> void:
 			hurtbox.position.x = 0
 			hurtbox.position.y = attackDir * 15
 			hurtbox.rotation_degrees = 90
-			velocity.y -= JUMP_FORCE
+			var prevVelocity = velocity.y
+			if prevVelocity > -JUMP_FORCE:
+				velocity.y = max(velocity.y, 0) - JUMP_FORCE
 			hurtbox.add_to_group("player_hurtbox")
 
 func trigger_post_kill(_position: Vector2) -> void:
-	canDash = true
+	dashCooldown = -1
 	if not is_on_floor():
 		comboTrue += 1
 		comboCounter += 1

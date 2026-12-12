@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://lugv7yr21e56" path="res://assets/scroll.png" id="1_4mq11"]
 [ext_resource type="FontFile" uid="uid://bo3dmsmsrqf1r" path="res://assets/OSPixelSans.ttf" id="1_udl1o"]
+[ext_resource type="StyleBox" uid="uid://b638lfh8au2mp" path="res://ui/btnhover.tres" id="1_vuqvt"]
+[ext_resource type="StyleBox" uid="uid://b6jeb4duajqv0" path="res://ui/btnnormal.tres" id="2_bp0j3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4mq11"]
 content_margin_left = 4.0
@@ -36,6 +38,13 @@ texture_margin_bottom = 16.0
 [resource]
 default_font = ExtResource("1_udl1o")
 default_font_size = 48
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/styles/hover = ExtResource("1_vuqvt")
+Button/styles/normal = ExtResource("2_bp0j3")
+Button/styles/pressed = ExtResource("1_vuqvt")
 Label/colors/font_color = Color(0, 0, 0, 1)
 Label/constants/line_spacing = 3
 Label/constants/outline_size = 0

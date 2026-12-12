@@ -1,0 +1,8 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://b6jeb4duajqv0"]
+
+[ext_resource type="Texture2D" uid="uid://thg34ikpbsbi" path="res://assets/button.png" id="1_303xv"]
+
+[resource]
+texture = ExtResource("1_303xv")
+texture_margin_left = 64.0
+region_rect = Rect2(0, 0, 256, 64)
