@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cgwx661jdxcak" path="res://assets/deathparticle4.png" id="8_hyiub"]
 [ext_resource type="Texture2D" uid="uid://bx7wx5js385rc" path="res://enemies/onion/onion_explode.png" id="8_l3pjx"]
 [ext_resource type="Texture2D" uid="uid://dvpydpcuxeivg" path="res://assets/airparticle.png" id="9_ipgjm"]
+[ext_resource type="AudioStream" uid="uid://pq2hsjtimeeb" path="res://assets/sfx/explosion.wav" id="10_xc442"]
 
 [sub_resource type="Gradient" id="Gradient_4ciat"]
 offsets = PackedFloat32Array(0, 0.7717391, 0.9963768)
@@ -174,3 +175,8 @@ initial_velocity_max = 319.52
 scale_amount_curve = SubResource("Curve_02qt8")
 color_initial_ramp = SubResource("Gradient_672og")
 script = ExtResource("5_c7mc2")
+
+[node name="Explosion" type="AudioStreamPlayer" parent="." unique_id=277885882]
+stream = ExtResource("10_xc442")
+volume_db = 5.0
+autoplay = true
