@@ -1,6 +1,6 @@
 extends Control
 
-@export var CAN_DASH: bool = false
+@export var DASH_REGENEREATED: float = 0.0
 @export var SPEED: Vector2 = Vector2.ZERO
 @export var HP: int = 3
 @export var LEEKS: int = 0
@@ -25,10 +25,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if CAN_DASH:
-		dash_status.value = 100
-	else:
-		dash_status.value = 0
+	dash_status.value = DASH_REGENEREATED * 100
 	match HP:
 		3:
 			hp_1.visible = true

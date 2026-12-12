@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bky78bu5r7nb1"]
 
 [ext_resource type="Texture2D" uid="uid://dvpydpcuxeivg" path="res://assets/airparticle.png" id="1_02qt8"]
+[ext_resource type="AudioStream" uid="uid://pq2hsjtimeeb" path="res://assets/sfx/explosion.wav" id="2_672og"]
 
 [sub_resource type="Gradient" id="Gradient_672og"]
 interpolation_mode = 1
@@ -19,3 +20,8 @@ spread = 180.0
 initial_velocity_min = 75.27
 initial_velocity_max = 161.29
 color_initial_ramp = SubResource("Gradient_672og")
+
+[node name="Explosion" type="AudioStreamPlayer" parent="." unique_id=1738449210]
+stream = ExtResource("2_672og")
+volume_db = 5.0
+autoplay = true

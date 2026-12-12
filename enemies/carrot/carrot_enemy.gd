@@ -27,6 +27,7 @@ var air_time: float = 0
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var particles = $particles
 @onready var landingParticles = $landingParticles
+@onready var rocket: AudioStreamPlayer = $Rocket
 
 func enemy_update(delta: float) -> void:
 	particles.emitting = state == State.SHOOTING
@@ -91,6 +92,8 @@ func enemy_update(delta: float) -> void:
 				velocity = (player.position - position).normalized() * LAUNCH_FORCE
 				hurtbox.add_to_group("hurtbox")
 				hurtbox.add_to_group("carrotlaunch")
+				rocket.pitch_scale = randf_range(0.9, 1.1)
+				rocket.play()
 		State.SHOOTING:
 			air_time -= delta
 			var c = 9999.0 if Time.get_ticks_msec() % 66 > 33 else 1.0
@@ -104,6 +107,7 @@ func enemy_update(delta: float) -> void:
 				landingParticles.emitting = true
 				animated_sprite_2d.modulate = Color.WHITE
 				collision_mask |= 2
+				rocket.stop()
 	
 	cooldown -= delta
 	move_and_slide()

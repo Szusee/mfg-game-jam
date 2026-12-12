@@ -27,7 +27,7 @@ const WALLJUMP_PARTICLES2 = preload("res://effects/walljump_particles2.tscn")
 
 @export_category("Dashes")
 @export var DASH_LOSS: float = 0.9
-@export var DASH_JUMP_BUFFER: float = 0.1
+@export var DASH_JUMP_BUFFER: float = 0.05
 @export var DASH_JUMP_SPEED: float = 100
 
 @export_category("Walljumps")
@@ -61,6 +61,8 @@ const WALLJUMP_PARTICLES2 = preload("res://effects/walljump_particles2.tscn")
 @onready var atk: AudioStreamPlayer = $Atk
 @onready var hit: AudioStreamPlayer = $Hit
 @onready var run: AudioStreamPlayer = $Run
+@onready var woosh: AudioStreamPlayer = $Woosh
+@onready var boing: AudioStreamPlayer = $Boing
 
 var attackDir = -1
 
@@ -83,7 +85,7 @@ func _physics_process(delta: float) -> void:
 	
 	dashCooldown -= delta
 	
-	%playerUI.CAN_DASH = dashCooldown < 0.0
+	%playerUI.DASH_REGENEREATED = 1 - dashCooldown / DASH_JUMP_BUFFER
 	%playerUI.SPEED = velocity
 	%playerUI.HP = HP
 	%playerUI.TIMER = COOKING_TIMER
@@ -125,6 +127,8 @@ func movement_dash() -> void:
 		dashDir = sign(Input.get_axis("move_left", "move_right"))
 		
 		if dashDir != 0:
+			woosh.pitch_scale = randf_range(0.7, 1.2)
+			woosh.play()
 			move_and_collide(Vector2(dashDir, 0) * 50)
 			if sign(velocity.x) != dashDir:
 				velocity.x = -DASH_LOSS * velocity.x
@@ -139,7 +143,7 @@ func movement_dash() -> void:
 			dashJumpTimer = DASH_JUMP_BUFFER
 	
 	if(is_on_floor() && !justDashed):
-		dashCooldown = min(dashCooldown, 0.5)
+		dashCooldown = min(dashCooldown, DASH_JUMP_BUFFER)
 		
 	dash_particles.emitting = dashJumpTimer > 0.05
 
@@ -193,9 +197,9 @@ func movement_vert(delta: float) -> void:
 		jumpstate = false
 	
 	if floortime > 0 and jumpbuffertime > 0:
-		#if dashJumpTimer > 0:
-			#velocity.x = DASH_JUMP_SPEED * dashDir
-			#canDash = false
+		if dashJumpTimer > 0:
+			velocity.x = DASH_JUMP_SPEED * dashDir
+			dashCooldown = DASH_JUMP_BUFFER
 		
 		floortime = -1
 		jumpbuffertime = -1
@@ -242,7 +246,7 @@ func movement_walljumps(delta: float):
 		velocity.y = min(velocity.y, -WALLJUMP_VERT_FORCE)
 		jumpstate = true
 		
-		dashCooldown = min(0.5, dashCooldown)
+		dashCooldown = min(DASH_JUMP_BUFFER, dashCooldown)
 		
 		var inst = WALLJUMP_PARTICLES2.instantiate()
 		inst.position.x = -8 * wallDir
@@ -273,6 +277,7 @@ func handle_hitbox(delta: float) -> void:
 			if area.is_in_group("hurtbox"):
 				%camParent.Shake(0.2, 5.0)
 				#HP -= 1
+				hit.pitch_scale = randf_range(0.7, 1.2)
 				hit.play()
 				invincibilityTime = INVINCIBILITY
 				if area.is_in_group("carrotlaunch"):
@@ -339,6 +344,7 @@ func handle_attack(delta: float) -> void:
 			hurtbox.position.y = 0
 			hurtbox.position.x = attackDir * 15
 			hurtbox.rotation_degrees = 0
+			atk.pitch_scale = randf_range(0.7, 1.2)
 			atk.play()
 			hurtbox.add_to_group("player_hurtbox")
 		elif down:
@@ -346,9 +352,8 @@ func handle_attack(delta: float) -> void:
 			hurtbox.position.x = 0
 			hurtbox.position.y = attackDir * 15
 			hurtbox.rotation_degrees = 90
-			var prevVelocity = velocity.y
-			if prevVelocity > -JUMP_FORCE:
-				velocity.y = max(velocity.y, 0) - JUMP_FORCE
+			velocity.y -= JUMP_FORCE
+			atk.pitch_scale = randf_range(0.7, 1.2)
 			atk.play()
 			hurtbox.add_to_group("player_hurtbox")
 
@@ -367,6 +372,9 @@ func _on_bounce_body_entered(_body: Node2D) -> void:
 	else:
 		bounce_particles.position.x = 0
 	bounce_particles.emitting = true
+	
+	boing.pitch_scale = randf_range(0.7, 1.2)
+	boing.play()
 	
 	jumpstate = true
 	velocity.y = -650
