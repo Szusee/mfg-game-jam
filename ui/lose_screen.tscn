@@ -88,6 +88,7 @@ theme_override_constants/margin_right = 32
 [node name="restrart" type="Button" parent="panel/MarginContainer5/VBoxContainer/MarginContainer3" unique_id=1811000347]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_4psaa")
 text = "restart"
 
@@ -99,6 +100,7 @@ theme_override_constants/margin_right = 32
 [node name="main_menu" type="Button" parent="panel/MarginContainer5/VBoxContainer/MarginContainer4" unique_id=1583379672]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+focus_mode = 0
 theme = ExtResource("2_4psaa")
 text = "main menu"
 
