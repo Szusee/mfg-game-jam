@@ -33,6 +33,10 @@ player_hurtbox=""
 healbox=""
 player_hitbox=""
 
+[gui]
+
+theme/default_font_antialiasing=0
+
 [input]
 
 move_left={
